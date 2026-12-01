@@ -217,52 +217,57 @@ const DATOS = {
   // Héroes. Movimiento: todos tiran 2 Dados Rojos (pág. 11).
   heroes: [
     { nombre: "Bárbaro", arma: "Espada Ancha", ataque: "3", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "8", mente: "2",
-      notas: "El más fuerte. Empieza con el Arma más poderosa (pág. 6 y 13).", fuente: "Ataque/Defensa: web (elvyler.com), verificar con tu carta/Pantalla" },
+      notas: "El más fuerte. Empieza con el Arma más poderosa (pág. 6 y 13).", fuente: "Carta de Personaje" },
     { nombre: "Enano", arma: "Espada Corta", ataque: "2", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "7", mente: "3",
-      notas: "Desactiva Trampas sin Conjunto de Herramientas y solo falla con Escudo Negro (pág. 13 y 20).", fuente: "Ataque/Defensa/Cuerpo/Mente: web (elvyler.com), verificar con tu carta/Pantalla" },
+      notas: "Desactiva Trampas sin Conjunto de Herramientas y solo falla con Escudo Negro (pág. 13 y 20).", fuente: "Carta de Personaje" },
     { nombre: "Elfa", arma: "Espada Corta", ataque: "2", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "6", mente: "4",
-      notas: "Empieza cada Misión con 1 Grupo de Hechizos (3 Hechizos) (pág. 13).", fuente: "Ataque/Defensa/Cuerpo/Mente: web (elvyler.com), verificar con tu carta/Pantalla" },
+      notas: "Empieza cada Misión con 1 Grupo de Hechizos (3 Hechizos) (pág. 13).", fuente: "Carta de Personaje" },
     { nombre: "Mago", arma: "Daga", ataque: "1", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "4", mente: "6",
-      notas: "Empieza cada Misión con 3 Grupos de Hechizos (9 Hechizos). No puede llevar Armadura normal ni Armas grandes. Armadura inicial: ninguna (pág. 6 y 13).", fuente: "Libro de Reglas, pág. 6" }
+      notas: "Empieza cada Misión con 3 Grupos de Hechizos (9 Hechizos). No puede llevar Armadura normal ni Armas grandes. Armadura inicial: ninguna (pág. 6 y 13).", fuente: "Libro de Reglas, pág. 6 y Carta de Personaje" }
   ],
 
   // Monstruos del juego base (pág. 4). Las estadísticas NO están en el manual: están en la Pantalla y en las Cartas de Monstruo.
-  // Las de aquí vienen de una web de aficionados: compruébalas con tu Pantalla.
+  // Las de aquí vienen de las Cartas de Monstruo.
   monstruos: [
-    { nombre: "Orco",               movimiento: "8", ataque: "3", defensa: "2", cuerpo: "1", mente: "2", notas: "Más grandes y poderosos que los Goblins. Forman las huestes de Zargon: feroces, no los subestimes (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Goblin",             movimiento: "10", ataque: "2", defensa: "1", cuerpo: "1", mente: "1", notas: "Pequeños y rápidos. Poca fuerza, pero peligrosos (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Abominación",        movimiento: "6", ataque: "3", defensa: "3", cuerpo: "2", mente: "3", notas: "Humanoides anfibios enormes. Muy peligrosos incluso solos (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Guerrero del Terror", movimiento: "7", ataque: "4", defensa: "4", cuerpo: "3", mente: "3", notas: "Fuertemente acorazados y a menudo con Armas encantadas (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Hechicero del Terror", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Esta figura representa distintos personajes, buenos o malos, según la Misión (Libro de Misiones, pág. 34)." },
-    { nombre: "Gárgola",            movimiento: "6", ataque: "4", defensa: "5", cuerpo: "3", mente: "4", notas: "Estatua de piedra animada. Su piel de piedra la hace muy difícil de herir (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Esqueleto",          movimiento: "6", ataque: "2", defensa: "2", cuerpo: "1", mente: "0", notas: "Lentos pero implacables. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Zombi",              movimiento: "5", ataque: "2", defensa: "3", cuerpo: "1", mente: "0", notas: "Lentos y torpes. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
-    { nombre: "Momia",              movimiento: "4", ataque: "3", defensa: "4", cuerpo: "2", mente: "0", notas: "Muy difíciles de vencer en combate individual. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" }
+    { nombre: "Orco",               movimiento: "8", ataque: "3", defensa: "2", cuerpo: "1", mente: "2", notas: "Más grandes y poderosos que los Goblins. Forman las huestes de Zargon: feroces, no los subestimes (Libro de Misiones, pág. 34).", fuente: "Carta de Monstruo" },
+    { nombre: "Goblin",             movimiento: "10", ataque: "2", defensa: "1", cuerpo: "1", mente: "1", notas: "Pequeños y rápidos. Poca fuerza, pero peligrosos (Libro de Misiones, pág. 34).", fuente: "Carta de Monstruo" },
+    { nombre: "Abominación",        movimiento: "6", ataque: "3", defensa: "3", cuerpo: "2", mente: "3", notas: "Humanoides anfibios enormes. Muy peligrosos incluso solos (Libro de Misiones, pág. 34).", fuente: "Carta de Monstruo" },
+    { nombre: "Guerrero del Terror", movimiento: "7", ataque: "4", defensa: "4", cuerpo: "3", mente: "3", notas: "Fuertemente acorazados y a menudo con Armas encantadas (Libro de Misiones, pág. 34).", fuente: "Carta de Monstruo" },
+    { nombre: "Hechicero del Terror", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Esta figura representa distintos personajes, buenos o malos, según la Misión (Libro de Misiones, pág. 34). No tiene Carta de Monstruo: consulta las Notas de la Misión." },
+    { nombre: "Gárgola",            movimiento: "6", ataque: "4", defensa: "5", cuerpo: "3", mente: "4", notas: "Estatua de piedra animada. Su piel de piedra la hace muy difícil de herir (Libro de Misiones, pág. 34).", fuente: "Carta de Monstruo" },
+    { nombre: "Esqueleto",          movimiento: "6", ataque: "2", defensa: "2", cuerpo: "1", mente: "0", notas: "Lentos pero implacables. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Carta de Monstruo" },
+    { nombre: "Zombi",              movimiento: "5", ataque: "2", defensa: "3", cuerpo: "1", mente: "0", notas: "Lentos y torpes. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Carta de Monstruo" },
+    { nombre: "Momia",              movimiento: "4", ataque: "3", defensa: "4", cuerpo: "2", mente: "0", notas: "Muy difíciles de vencer en combate individual. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Carta de Monstruo" }
   ],
 
-  // Hechizos. Hay 4 Grupos Heroicos de 3 Hechizos (Aire, Fuego, Agua, Tierra) y 12 de Terror.
-  // El manual solo muestra una carta de ejemplo de cada grupo. Los demás vienen de una web de aficionados: revísalos con tus cartas.
+  // Hechizos: 4 Grupos Heroicos de 3 (Aire, Fuego, Agua, Tierra) y 12 de Terror. Fuente: Cartas de Hechizo.
   hechizos: [
-    { nombre: "Genio", grupo: "Aire", quien: "Mago o Elfa (según reparto)",
-      efecto: "Abre cualquier Puerta del Tablero mostrando todo lo que hay en la Habitación (incluidas Trampas), o ataca con 5 Dados de Combate a un Monstruo en Línea de Visión.", duracion: "consultar manual" },
-    { nombre: "Bola de Fuego", grupo: "Fuego", quien: "Mago o Elfa (según reparto)",
-      efecto: "2 Puntos de Daño Corporal a un Monstruo. El Monstruo tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "consultar manual" },
-    { nombre: "Dormir", grupo: "Agua", quien: "Mago o Elfa (según reparto)",
-      efecto: "Un Monstruo no puede moverse, atacar ni defenderse. No funciona con Momias, Zombis ni Esqueletos.", duracion: "Hasta que se rompa: el Monstruo tira 1 Dado Rojo por cada Punto Mental; con un 6 se rompe (puede ser enseguida o en un turno posterior)." },
-    { nombre: "Cura Corporal", grupo: "Tierra", quien: "Mago o Elfa (según reparto)",
-      efecto: "Un Héroe (también tú mismo) recupera hasta 4 Puntos Corporales, sin pasar de los iniciales.", duracion: "Inmediato" },
-    { nombre: "Bola en Llamas", grupo: "Terror", quien: "Zargon",
-      efecto: "2 Puntos de Daño Corporal a un Héroe. El Héroe tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "consultar manual" },
-    { nombre: "Viento Veloz", grupo: "Aire", quien: "Mago o Elfa", efecto: "Acelera a un Héroe (dobla su movimiento).", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Tempestad", grupo: "Aire", quien: "Mago o Elfa", efecto: "Un Monstruo pierde su siguiente turno.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Fuego de la Ira", grupo: "Fuego", quien: "Mago o Elfa", efecto: "Daño directo a un Monstruo.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Coraje", grupo: "Fuego", quien: "Mago o Elfa", efecto: "Mejora el ataque de un Héroe mientras vea Monstruos.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Agua Curativa", grupo: "Agua", quien: "Mago o Elfa", efecto: "Restaura Puntos Corporales.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Velo de Niebla", grupo: "Agua", quien: "Mago o Elfa", efecto: "Un Héroe puede moverse a través de Monstruos.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Piel de Roca", grupo: "Tierra", quien: "Mago o Elfa", efecto: "Mejora la defensa de un Héroe.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "Atravesar la Roca", grupo: "Tierra", quien: "Mago o Elfa", efecto: "Permite atravesar paredes, con riesgo.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
-    { nombre: "consultar manual (otros 11 de Terror)", grupo: "Terror", quien: "Zargon",     efecto: "consultar manual", duracion: "consultar manual" }
+    { nombre: "Tempestad", grupo: "Aire", quien: "Mago o Elfa (según reparto)", efecto: "Un Monstruo elegido pierde su siguiente turno.", duracion: "Siguiente turno del Monstruo" },
+    { nombre: "Ráfaga", grupo: "Aire", quien: "Mago o Elfa (según reparto)", efecto: "Un Héroe (también tú) tira el doble de Dados Rojos la próxima vez que se mueva.", duracion: "Próximo movimiento" },
+    { nombre: "Genio", grupo: "Aire", quien: "Mago o Elfa (según reparto)", efecto: "Abre cualquier Puerta del Tablero (mostrando lo que hay detrás) o ataca con 5 Dados de Combate a un Monstruo en Línea de Visión.", duracion: "Inmediato" },
+    { nombre: "Fuego de la Ira", grupo: "Fuego", quien: "Mago o Elfa (según reparto)", efecto: "1 Punto de Daño Corporal a un Monstruo, salvo que saque un 5 o 6 con 1 Dado Rojo.", duracion: "Inmediato" },
+    { nombre: "Valentía", grupo: "Fuego", quien: "Mago o Elfa (según reparto)", efecto: "Un Héroe (también tú) tira 2 Dados de Combate extra la próxima vez que ataque.", duracion: "Hasta que no haya Monstruos en su Línea de Visión" },
+    { nombre: "Bola de Fuego", grupo: "Fuego", quien: "Mago o Elfa (según reparto)", efecto: "2 Puntos de Daño Corporal a un Monstruo. El Monstruo tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "Inmediato" },
+    { nombre: "Agua Milagrosa", grupo: "Agua", quien: "Mago o Elfa (según reparto)", efecto: "Un Héroe (también tú) recupera hasta 4 Puntos Corporales, sin pasar de los iniciales.", duracion: "Inmediato" },
+    { nombre: "Niebla", grupo: "Agua", quien: "Mago o Elfa (según reparto)", efecto: "En su siguiente movimiento, un Héroe (también tú) puede pasar sin ser visto por Casillas con Monstruos.", duracion: "Siguiente movimiento" },
+    { nombre: "Dormir", grupo: "Agua", quien: "Mago o Elfa (según reparto)", efecto: "Un Monstruo no puede moverse, atacar ni defenderse. No funciona con Momias, Zombis ni Esqueletos.", duracion: "Hasta que se rompa: el Monstruo tira 1 Dado Rojo por Punto Mental; con un 6 se rompe" },
+    { nombre: "Piel de Roca", grupo: "Tierra", quien: "Mago o Elfa (según reparto)", efecto: "Un Héroe (también tú) tira 1 Dado de Combate extra al defenderse.", duracion: "Hasta que el Héroe sufra 1 Punto de Daño Corporal" },
+    { nombre: "Cura Corporal", grupo: "Tierra", quien: "Mago o Elfa (según reparto)", efecto: "Un Héroe (también tú) recupera hasta 4 Puntos Corporales, sin pasar de los iniciales.", duracion: "Inmediato" },
+    { nombre: "A Través de la Roca", grupo: "Tierra", quien: "Mago o Elfa (según reparto)", efecto: "Un Héroe (también tú) atraviesa Paredes en su siguiente movimiento. ¡Cuidado! Si termina en Roca Sólida (zona sombreada del Mapa), queda atrapado para siempre.", duracion: "Siguiente movimiento" },
+    { nombre: "Tempestad", grupo: "Terror", quien: "Zargon", efecto: "Un Héroe elegido pierde su siguiente turno.", duracion: "Siguiente turno del Héroe" },
+    { nombre: "Invocar Muertos Vivientes", grupo: "Terror", quien: "Zargon", efecto: "Rodean y protegen a quien lo lanza. 1 Dado Rojo: 1-2 = 4 Esqueletos; 3-4 = 3 Esqueletos y 2 Zombis; 5-6 = 2 Zombis y 2 Momias.", duracion: "Inmediato" },
+    { nombre: "Invocar Orcos", grupo: "Terror", quien: "Zargon", efecto: "Rodean y protegen a quien lo lanza. 1 Dado Rojo: 1-3 = 4 Orcos; 4-5 = 5 Orcos; 6 = 6 Orcos.", duracion: "Inmediato" },
+    { nombre: "Dormir", grupo: "Terror", quien: "Zargon", efecto: "Un Héroe no puede moverse, atacar ni defenderse.", duracion: "Hasta que se rompa: el Héroe tira 1 Dado Rojo por Punto Mental; con un 6 se rompe" },
+    { nombre: "Oxidación", grupo: "Terror", quien: "Zargon", efecto: "Una Espada o un Yelmo metálico queda inútil para siempre. No afecta a Artefactos.", duracion: "Permanente" },
+    { nombre: "Rayo Mortífero", grupo: "Terror", quien: "Zargon", efecto: "Rayo en línea recta (horizontal, vertical o diagonal) hasta una Pared o Puerta Cerrada: 2 Puntos de Daño Corporal a todos los Héroes y Monstruos en su camino.", duracion: "Inmediato" },
+    { nombre: "Bola en Llamas", grupo: "Terror", quien: "Zargon", efecto: "2 Puntos de Daño Corporal a un Héroe. El Héroe tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "Inmediato" },
+    { nombre: "Nube de Terror", grupo: "Terror", quien: "Zargon", efecto: "Paraliza a todos los Héroes de la misma Habitación o Pasillo: no pueden moverse, atacar ni defenderse.", duracion: "Hasta que se rompa: cada Héroe tira 1 Dado Rojo por Punto Mental; con un 6 se libera" },
+    { nombre: "Dominación", grupo: "Terror", quien: "Zargon", efecto: "Un Héroe queda bajo el control de Zargon, que en su turno puede moverlo como un Monstruo y atacar a otros Héroes.", duracion: "Hasta que se rompa: el Héroe tira 1 Dado Rojo por Punto Mental; con un 6 se rompe" },
+    { nombre: "Huida Fugaz", grupo: "Terror", quien: "Zargon", efecto: "Quien lo lanza se teletransporta a un lugar seguro marcado en el Mapa de la Misión.", duracion: "Inmediato" },
+    { nombre: "Miedo", grupo: "Terror", quien: "Zargon", efecto: "Un Héroe entra en pánico y solo ataca con 1 Dado de Combate.", duracion: "Puede romperse en el siguiente turno: tira 1 Dado Rojo por Punto Mental; con un 6 se rompe" },
+    { nombre: "Tormenta de Fuego", grupo: "Terror", quien: "Zargon", efecto: "3 Puntos de Daño Corporal a todos los Héroes y Monstruos de la Habitación (no a quien lo lanza). Cada víctima tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1. No se puede usar en Pasillos.", duracion: "Inmediato" }
   ],
+
 
   // Glosario de términos del juego (resumidos del Libro de Reglas).
   glosario: [

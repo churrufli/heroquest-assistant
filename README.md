@@ -27,9 +27,9 @@ Cuidado con las comillas y las comas: si la web se queda en blanco tras editar, 
 
 **Extraído del Libro de Reglas (Avalon Hill 2021):** preparación de la partida, turno del Héroe, las seis acciones, trampas (foso, bloque movedizo, lanza, cofre, saltar), turno de Zargon, muerte de un Héroe, final de la Misión y qué pasa entre Misiones. También el glosario, la ficha completa del Mago, el arma inicial de cada Héroe y 5 hechizos de ejemplo. Las notas de los monstruos salen del Libro de Misiones (pág. 34).
 
+**Extraído de las cartas (PDF de cartas):** estadísticas de los 4 Héroes y de 8 Monstruos, y los 24 Hechizos (12 heroicos y 12 de Terror).
+
 **Pendiente de completar en `datos.js` (aparece en amarillo):**
-- Estadísticas de monstruos, de Bárbaro, Enano y Elfa, y 8 hechizos: rellenados desde una web de aficionados (elvyler.com), marcados con `fuente`. Compruébalos con la Pantalla y las cartas. Falta el Hechicero del Terror.
-- Los 11 Hechizos de Terror que faltan y la duración de casi todos los hechizos.
-- Duración de Genio, Bola de Fuego y Bola en Llamas (la carta no la indica).
+- Estadísticas del Hechicero del Terror: no tiene Carta de Monstruo; dependen de cada Misión.
 
 El manual no se sube al repositorio porque tiene copyright de Hasbro.
