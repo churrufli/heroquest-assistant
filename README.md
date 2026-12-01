@@ -17,6 +17,7 @@ Para probarla en tu ordenador, abre `index.html` con doble clic.
 Todo el contenido está en **`datos.js`**. No hace falta tocar nada más.
 
 - **Misiones** (`misiones`): resumen de las 14 Misiones para Zargon (objetivo, Monstruo Errante, notas y personajes especiales).
+- **Mapas** (`mapas.js`): esquema propio de cada Mapa (roca, puertas, muebles, trampas y monstruos con coordenadas). La web lo dibuja y cuenta qué piezas sacar de la caja. No es la imagen del libro, que tiene copyright.
 - **Textos del turno** (`partida`): las listas del turno del Héroe y de Zargon.
 - **Guías paso a paso** (`guias`): cada guía tiene una lista de `pasos`. Añade un paso copiando una línea `{ titulo: "...", texto: "...", pagina: "..." },`.
 - **Héroes, monstruos, hechizos y glosario**: una línea por elemento. Las columnas que se muestran salen de los campos de cada línea.
