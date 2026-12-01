@@ -80,3 +80,18 @@ a:focus-visible, input:focus-visible { outline: 4px solid var(--heroe); outline-
 .rol.heroe  { border-color: var(--heroe); }
 .rol.zargon { border-color: var(--zargon); }
 .paso .boton { display: inline-block; margin-top: .5rem; }
+
+/* Acompañante de partida */
+.tarjeta.jugar { background: var(--tinta); color: var(--pergamino); font-size: 1.6rem; margin: 1rem 0; }
+.boton { font: inherit; background: none; cursor: pointer; }
+.boton.grande { display: block; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+.opcion {
+  display: flex; gap: .75rem; align-items: flex-start; margin: .5rem 0; padding: .9rem 1rem;
+  background: #fffaf0; border: 2px solid var(--borde); border-radius: 10px; cursor: pointer;
+}
+.opcion input { width: 1.6rem; height: 1.6rem; flex: none; margin: 0; }
+.opcion.hecho { opacity: .6; text-decoration: line-through; }
+.acciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin: 1rem 0; }
+.recordatorio { background: var(--falta); border-radius: 8px; padding: .6rem .9rem; font-size: 1rem; }
+.pasos .boton { flex: 1; text-align: center; }
+button:focus-visible { outline: 4px solid var(--heroe); outline-offset: 2px; }

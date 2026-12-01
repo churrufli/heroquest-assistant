@@ -1,6 +1,6 @@
 # Asistente HeroQuest
 
-Web sencilla que guía paso a paso a los jugadores y a Zargon durante una partida de HeroQuest (edición Avalon Hill), con consultas rápidas de héroes, monstruos, hechizos y glosario.
+Web sencilla para jugar a HeroQuest (edición Avalon Hill) sin parar a leer el manual. El botón **Jugar partida** dice a quién le toca y qué tiene que hacer en su turno, con una lista para ir marcando. Debajo están las reglas paso a paso y las consultas rápidas (héroes, monstruos, hechizos y glosario).
 
 No necesita instalación: es HTML, CSS y JavaScript sin dependencias.
 
@@ -16,6 +16,7 @@ Para probarla en tu ordenador, abre `index.html` con doble clic.
 
 Todo el contenido está en **`datos.js`**. No hace falta tocar nada más.
 
+- **Textos del turno** (`partida`): las listas del turno del Héroe y de Zargon.
 - **Guías paso a paso** (`guias`): cada guía tiene una lista de `pasos`. Añade un paso copiando una línea `{ titulo: "...", texto: "...", pagina: "..." },`.
 - **Héroes, monstruos, hechizos y glosario**: una línea por elemento. Las columnas que se muestran salen de los campos de cada línea.
 - Si no sabes un dato, escribe `"consultar manual"` y la web lo resaltará en amarillo.

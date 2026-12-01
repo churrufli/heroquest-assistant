@@ -190,6 +190,28 @@ const DATOS = {
     }
   ],
 
+  /*
+   * ACOMPAÑANTE DE PARTIDA
+   * Textos cortos de la pantalla "Jugar partida".
+   * Las acciones del Héroe se toman de la guía "acciones" de más abajo.
+   */
+  partida: {
+    // Orden de juego: desde la izquierda de Zargon, en el sentido de las agujas del reloj (pág. 11).
+    heroes: ["Bárbaro", "Enano", "Elfa", "Mago"],
+    turnoHeroe: [
+      "Muévete: tira los 2 Dados Rojos. Puedes moverte antes o después de la acción, pero no partir el movimiento.",
+      "Haz UNA acción (elige abajo cuál)."
+    ],
+    recordatorioHeroe: "Gratis, en cualquier momento del turno: mirar, pedir que se abra una Puerta, beber Pociones, recoger cosas. Zargon: coloca lo que el Héroe vea al mirar o al abrir una Puerta.",
+    turnoZargon: [
+      "Mueve cada Monstruo (como máximo su Movimiento de la Tabla de Monstruos), antes o después de su acción.",
+      "Acción de cada Monstruo: atacar a un Héroe adyacente o lanzar un Hechizo de Terror (si las Notas de la Misión se lo asignan).",
+      "Cada Héroe atacado se defiende: tira sus Dados de Defensa; cada Escudo Blanco bloquea 1 golpe. Anota el daño en la Hoja.",
+      "¿Algún Héroe a 0 Puntos Corporales? Puede beber una Poción Curativa o lanzarse un Hechizo Curativo si aún no ha usado su acción. Si no, muere."
+    ],
+    recordatorioZargon: "Los Monstruos no pueden: moverse o atacar en diagonal, pasar por encima de Héroes, atravesar Paredes, abrir Puertas, buscar ni compartir Casilla. No activan Trampas."
+  },
+
   /* CONSULTAS RÁPIDAS */
 
   // Héroes. Movimiento: todos tiran 2 Dados Rojos (pág. 11).
