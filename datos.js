@@ -194,31 +194,32 @@ const DATOS = {
 
   // Héroes. Movimiento: todos tiran 2 Dados Rojos (pág. 11).
   heroes: [
-    { nombre: "Bárbaro", arma: "Espada Ancha", ataque: "consultar manual", defensa: "consultar manual", movimiento: "2 Dados Rojos", cuerpo: "8", mente: "2",
-      notas: "El más fuerte. Empieza con el Arma más poderosa (pág. 6 y 13)." },
-    { nombre: "Enano", arma: "Espada Corta", ataque: "consultar manual", defensa: "consultar manual", movimiento: "2 Dados Rojos", cuerpo: "consultar manual", mente: "consultar manual",
-      notas: "Desactiva Trampas sin Conjunto de Herramientas y solo falla con Escudo Negro (pág. 13 y 20)." },
-    { nombre: "Elfa", arma: "Espada Corta", ataque: "consultar manual", defensa: "consultar manual", movimiento: "2 Dados Rojos", cuerpo: "consultar manual", mente: "consultar manual",
-      notas: "Empieza cada Misión con 1 Grupo de Hechizos (3 Hechizos) (pág. 13)." },
+    { nombre: "Bárbaro", arma: "Espada Ancha", ataque: "3", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "8", mente: "2",
+      notas: "El más fuerte. Empieza con el Arma más poderosa (pág. 6 y 13).", fuente: "Ataque/Defensa: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Enano", arma: "Espada Corta", ataque: "2", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "7", mente: "3",
+      notas: "Desactiva Trampas sin Conjunto de Herramientas y solo falla con Escudo Negro (pág. 13 y 20).", fuente: "Ataque/Defensa/Cuerpo/Mente: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Elfa", arma: "Espada Corta", ataque: "2", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "6", mente: "4",
+      notas: "Empieza cada Misión con 1 Grupo de Hechizos (3 Hechizos) (pág. 13).", fuente: "Ataque/Defensa/Cuerpo/Mente: web (elvyler.com), verificar con tu carta/Pantalla" },
     { nombre: "Mago", arma: "Daga", ataque: "1", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "4", mente: "6",
-      notas: "Empieza cada Misión con 3 Grupos de Hechizos (9 Hechizos). No puede llevar Armadura normal ni Armas grandes. Armadura inicial: ninguna (pág. 6 y 13)." }
+      notas: "Empieza cada Misión con 3 Grupos de Hechizos (9 Hechizos). No puede llevar Armadura normal ni Armas grandes. Armadura inicial: ninguna (pág. 6 y 13).", fuente: "Libro de Reglas, pág. 6" }
   ],
 
-  // Monstruos del juego base (pág. 4). Las estadísticas NO están en el manual: están en la Pantalla del Controlador y en las Cartas de Monstruo.
+  // Monstruos del juego base (pág. 4). Las estadísticas NO están en el manual: están en la Pantalla y en las Cartas de Monstruo.
+  // Las de aquí vienen de una web de aficionados: compruébalas con tu Pantalla.
   monstruos: [
-    { nombre: "Orco",               movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Más grandes y poderosos que los Goblins. Forman las huestes de Zargon: feroces, no los subestimes (Libro de Misiones, pág. 34)." },
-    { nombre: "Goblin",             movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Pequeños y rápidos. Poca fuerza, pero peligrosos (Libro de Misiones, pág. 34)." },
-    { nombre: "Abominación",        movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Humanoides anfibios enormes. Muy peligrosos incluso solos (Libro de Misiones, pág. 34)." },
-    { nombre: "Guerrero del Terror", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Fuertemente acorazados y a menudo con Armas encantadas (Libro de Misiones, pág. 34)." },
+    { nombre: "Orco",               movimiento: "8", ataque: "3", defensa: "2", cuerpo: "1", mente: "2", notas: "Más grandes y poderosos que los Goblins. Forman las huestes de Zargon: feroces, no los subestimes (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Goblin",             movimiento: "10", ataque: "2", defensa: "1", cuerpo: "1", mente: "1", notas: "Pequeños y rápidos. Poca fuerza, pero peligrosos (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Abominación",        movimiento: "6", ataque: "3", defensa: "3", cuerpo: "2", mente: "3", notas: "Humanoides anfibios enormes. Muy peligrosos incluso solos (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Guerrero del Terror", movimiento: "7", ataque: "4", defensa: "4", cuerpo: "3", mente: "3", notas: "Fuertemente acorazados y a menudo con Armas encantadas (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
     { nombre: "Hechicero del Terror", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Esta figura representa distintos personajes, buenos o malos, según la Misión (Libro de Misiones, pág. 34)." },
-    { nombre: "Gárgola",            movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Estatua de piedra animada. Su piel de piedra la hace muy difícil de herir (Libro de Misiones, pág. 34)." },
-    { nombre: "Esqueleto",          movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Lentos pero implacables. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8)." },
-    { nombre: "Zombi",              movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Lentos y torpes. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8)." },
-    { nombre: "Momia",              movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Muy difíciles de vencer en combate individual. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8)." }
+    { nombre: "Gárgola",            movimiento: "6", ataque: "4", defensa: "5", cuerpo: "3", mente: "4", notas: "Estatua de piedra animada. Su piel de piedra la hace muy difícil de herir (Libro de Misiones, pág. 34).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Esqueleto",          movimiento: "6", ataque: "2", defensa: "2", cuerpo: "1", mente: "0", notas: "Lentos pero implacables. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Zombi",              movimiento: "5", ataque: "2", defensa: "3", cuerpo: "1", mente: "0", notas: "Lentos y torpes. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" },
+    { nombre: "Momia",              movimiento: "4", ataque: "3", defensa: "4", cuerpo: "2", mente: "0", notas: "Muy difíciles de vencer en combate individual. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8).", fuente: "Estadísticas: web (elvyler.com), verificar con tu carta/Pantalla" }
   ],
 
   // Hechizos. Hay 4 Grupos Heroicos de 3 Hechizos (Aire, Fuego, Agua, Tierra) y 12 de Terror.
-  // El manual solo muestra una carta de ejemplo de cada grupo; añade el resto copiando tus cartas.
+  // El manual solo muestra una carta de ejemplo de cada grupo. Los demás vienen de una web de aficionados: revísalos con tus cartas.
   hechizos: [
     { nombre: "Genio", grupo: "Aire", quien: "Mago o Elfa (según reparto)",
       efecto: "Abre cualquier Puerta del Tablero mostrando todo lo que hay en la Habitación (incluidas Trampas), o ataca con 5 Dados de Combate a un Monstruo en Línea de Visión.", duracion: "consultar manual" },
@@ -230,10 +231,14 @@ const DATOS = {
       efecto: "Un Héroe (también tú mismo) recupera hasta 4 Puntos Corporales, sin pasar de los iniciales.", duracion: "Inmediato" },
     { nombre: "Bola en Llamas", grupo: "Terror", quien: "Zargon",
       efecto: "2 Puntos de Daño Corporal a un Héroe. El Héroe tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "consultar manual" },
-    { nombre: "consultar manual (otros 2 de Aire)",   grupo: "Aire",   quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
-    { nombre: "consultar manual (otros 2 de Fuego)",  grupo: "Fuego",  quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
-    { nombre: "consultar manual (otros 2 de Agua)",   grupo: "Agua",   quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
-    { nombre: "consultar manual (otros 2 de Tierra)", grupo: "Tierra", quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
+    { nombre: "Viento Veloz", grupo: "Aire", quien: "Mago o Elfa", efecto: "Acelera a un Héroe (dobla su movimiento).", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Tempestad", grupo: "Aire", quien: "Mago o Elfa", efecto: "Un Monstruo pierde su siguiente turno.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Fuego de la Ira", grupo: "Fuego", quien: "Mago o Elfa", efecto: "Daño directo a un Monstruo.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Coraje", grupo: "Fuego", quien: "Mago o Elfa", efecto: "Mejora el ataque de un Héroe mientras vea Monstruos.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Agua Curativa", grupo: "Agua", quien: "Mago o Elfa", efecto: "Restaura Puntos Corporales.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Velo de Niebla", grupo: "Agua", quien: "Mago o Elfa", efecto: "Un Héroe puede moverse a través de Monstruos.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Piel de Roca", grupo: "Tierra", quien: "Mago o Elfa", efecto: "Mejora la defensa de un Héroe.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
+    { nombre: "Atravesar la Roca", grupo: "Tierra", quien: "Mago o Elfa", efecto: "Permite atravesar paredes, con riesgo.", duracion: "consultar manual", fuente: "web (elvyler.com): nombre traducido del inglés, verificar con la carta" },
     { nombre: "consultar manual (otros 11 de Terror)", grupo: "Terror", quien: "Zargon",     efecto: "consultar manual", duracion: "consultar manual" }
   ],
 

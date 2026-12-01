@@ -66,7 +66,7 @@ const TABLAS = { heroes: "Héroes", monstruos: "Monstruos", hechizos: "Hechizos"
 function tabla(nombre) {
   const filas = DATOS[nombre];
   if (!filas) return inicio();
-  const columnas = Object.keys(filas[0] || {});
+  const columnas = [...new Set(filas.flatMap(Object.keys))]; // todos los campos usados
   return `
     <h1>${TABLAS[nombre]}</h1>
     <label class="buscador">Buscar
@@ -75,7 +75,7 @@ function tabla(nombre) {
     <div class="lista">
       ${filas.map(f => `
         <div class="ficha" data-texto="${t(Object.values(f).join(" ").toLowerCase())}">
-          ${columnas.map(c => `<p><b>${c}:</b> ${t(f[c])}</p>`).join("")}
+          ${columnas.filter(c => c in f).map(c => `<p><b>${c}:</b> ${t(f[c])}</p>`).join("")}
         </div>`).join("")}
     </div>`;
 }
