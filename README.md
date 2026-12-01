@@ -33,6 +33,6 @@ Cuidado con las comillas y las comas: si la web se queda en blanco tras editar, 
 **También de las cartas:** Armería (16 objetos con precio), 14 Artefactos y el contenido del mazo de Tesoro.
 
 **Pendiente de completar en `datos.js` (aparece en amarillo):**
-- Estadísticas del Hechicero del Terror: no tiene Carta de Monstruo; dependen de cada Misión.
+- Nada imprescindible. El Hechicero del Terror no tiene estadísticas fijas: su ficha lista sus apariciones en las Misiones.
 
 El manual no se sube al repositorio porque tiene copyright de Hasbro.
