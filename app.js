@@ -120,7 +120,15 @@ function mision(n) {
     <h2>Notas de la Misión</h2>
     <ul class="notas">${m.notas.map(x => `<li>${t(x)}</li>`).join("")}</ul>
     ${personajes ? `<h2>Personajes especiales</h2>${personajes}` : ""}
-    <p class="recordatorio">Usa siempre el Mapa del Libro de Misiones para colocar Monstruos, Trampas y Puertas.</p>
+    ${typeof MAPAS !== "undefined" && MAPAS[m.numero] ? `
+    <h2>Qué sacar de la caja</h2>
+    ${preparacion(m.numero)}
+    <h2>Mapa de la Misión</h2>
+    <p class="recordatorio">Las cantidades son el total del Mapa: si no tienes tantas figuras, reutiliza las de Monstruos ya eliminados. Al empezar, pon solo la Escalera y los Héroes. Coloca cada Habitación o Pasillo (Monstruos, Muebles, Puertas y Casillas Bloqueadas) cuando un Héroe lo vea. Trampas y Puertas Secretas, solo cuando las encuentren o las pisen.</p>
+    <div class="mapa-caja">${dibujarMapa(m.numero)}</div>
+    ${LEYENDA_MAPA}
+    <p class="pagina">Esquema propio hecho a partir del Mapa del Libro de Misiones (pág. ${t(m.pagina)}). Si algo no cuadra, manda el libro.</p>` : `
+    <p class="recordatorio">Usa siempre el Mapa del Libro de Misiones para colocar Monstruos, Trampas y Puertas.</p>`}
     <a class="boton" href="#misiones">← Todas las Misiones</a>`;
 }
 
@@ -252,6 +260,203 @@ function confirmar(texto) {
   return false;
 }
 
+/*
+ * MAPA Y PREPARACIÓN DE CADA MISIÓN (solo Zargon)
+ * Dibuja un esquema propio del tablero con los datos de mapas.js
+ * y cuenta las piezas que hay que sacar de la caja.
+ */
+
+// Habitaciones del tablero: [x1, y1, x2, y2] (la de abajo a la derecha tiene forma de L).
+const HABITACIONES = [
+  [1,1,4,3], [5,1,8,3], [9,1,11,5], [1,4,4,8], [5,4,8,8],
+  [14,1,16,5], [17,1,20,4], [21,1,24,4], [17,5,20,8], [21,5,24,8],
+  [10,7,15,11],
+  [1,10,4,13], [5,10,6,12], [7,10,8,12], [1,14,4,17], [5,13,8,17], [9,13,11,17],
+  [14,13,17,17], [17,10,20,12, 18,13,20,13], [21,10,24,13], [18,14,20,17], [21,14,24,17]
+];
+
+const MONSTRUOS_MAPA = {
+  goblin:      { nombre: "Goblin",              sigla: "Go", color: "#4f8a2b" },
+  orco:        { nombre: "Orco",                sigla: "Or", color: "#2f5d1c" },
+  abominacion: { nombre: "Abominación",         sigla: "Ab", color: "#1f6f78" },
+  esqueleto:   { nombre: "Esqueleto",           sigla: "Es", color: "#6b6b6b" },
+  zombi:       { nombre: "Zombi",               sigla: "Zo", color: "#7a6a2f" },
+  momia:       { nombre: "Momia",               sigla: "Mo", color: "#9a7b4f" },
+  guerrero:    { nombre: "Guerrero del Terror", sigla: "GT", color: "#222222" },
+  gargola:     { nombre: "Gárgola",             sigla: "Ga", color: "#5b3a7a" }
+};
+
+const MUEBLES_MAPA = {
+  mesa:       { nombre: "Mesa",               sigla: "Mesa" },
+  trono:      { nombre: "Trono",              sigla: "Tr" },
+  alquimista: { nombre: "Banco de Alquimista", plural: "Bancos de Alquimista", sigla: "Alq" },
+  hechicero:  { nombre: "Mesa de Hechicero", plural: "Mesas de Hechicero", sigla: "Hech" },
+  tumba:      { nombre: "Tumba",              sigla: "Tumba" },
+  libreria:   { nombre: "Librería",           sigla: "Lib" },
+  armario:    { nombre: "Armario",            sigla: "Arm" },
+  potro:      { nombre: "Potro de Tortura", plural: "Potros de Tortura", sigla: "Potro" },
+  chimenea:   { nombre: "Chimenea",           sigla: "Chim" },
+  armas:      { nombre: "Estante de Armas", plural: "Estantes de Armas", sigla: "Armas" },
+  cofre:      { nombre: "Cofre",              sigla: "Co" },
+  cofretrampa:{ nombre: "Cofre con Trampa", plural: "Cofres con Trampa", sigla: "Co" }
+};
+
+// "puerta 5,2,O; mesa 6,5,3,2" -> [{tipo:"puerta", extra:"", n:[5,2], lado:"O"}, ...]
+function leerCosas(texto) {
+  return (texto || "").split(";").map(s => s.trim()).filter(Boolean).map(s => {
+    const partes = s.split(/\s+/);
+    const coord = partes.pop().split(",");
+    return {
+      tipo: partes[0],
+      extra: (partes[1] || "").replace(/_/g, " "),
+      n: coord.filter(c => /^\d+$/.test(c)).map(Number),
+      lado: coord.find(c => /^[NSEO]$/.test(c))
+    };
+  });
+}
+
+function habitacionDe(x, y) {
+  return HABITACIONES.findIndex(h => {
+    for (let i = 0; i < h.length; i += 4)
+      if (x >= h[i] && x <= h[i + 2] && y >= h[i + 1] && y <= h[i + 3]) return true;
+    return false;
+  });
+}
+
+function dibujarMapa(n) {
+  const m = MAPAS[n];
+  if (!m) return "";
+  const L = 30, W = 26, H = 19;
+  const cosas = leerCosas(m.cosas), monstruos = leerCosas(m.monstruos);
+  const dentro = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
+  const roca = (x, y) => !dentro(x, y) || m.roca[y][x] === "#";
+  let s = "";
+
+  // Suelo: roca, pasillo o habitación
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const clase = roca(x, y) ? "m-roca" : habitacionDe(x, y) < 0 ? "m-pasillo" : "m-suelo";
+      s += `<rect class="${clase}" x="${x * L}" y="${y * L}" width="${L}" height="${L}"/>`;
+    }
+
+  // Paredes: entre Casillas de habitaciones distintas, o entre suelo y roca
+  let paredes = "";
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const a = habitacionDe(x, y);
+      if (x + 1 < W && (a !== habitacionDe(x + 1, y) || roca(x, y) !== roca(x + 1, y)) && !(roca(x, y) && roca(x + 1, y)))
+        paredes += `M${(x + 1) * L} ${y * L}v${L}`;
+      if (y + 1 < H && (a !== habitacionDe(x, y + 1) || roca(x, y) !== roca(x, y + 1)) && !(roca(x, y) && roca(x, y + 1)))
+        paredes += `M${x * L} ${(y + 1) * L}h${L}`;
+    }
+  s += `<path class="m-pared" d="${paredes}"/>`;
+  s += `<rect class="m-borde" x="0" y="0" width="${W * L}" height="${H * L}"/>`;
+
+  const texto = (x, y, txt, clase, tam) =>
+    `<text class="${clase}" x="${x}" y="${y}" font-size="${tam}">${t(txt)}</text>`;
+
+  for (const c of cosas) {
+    const [x, y, w = 1, h = 1] = c.n, X = x * L, Y = y * L;
+    if (c.tipo === "puerta" || c.tipo === "secreta") {
+      const vertical = c.lado === "O" || c.lado === "E";
+      const px = c.lado === "E" ? X + L : X, py = c.lado === "S" ? Y + L : Y;
+      const clase = c.tipo === "puerta" ? "m-puerta" : "m-secreta";
+      s += vertical
+        ? `<rect class="${clase}" x="${px - 4}" y="${py + 5}" width="8" height="${L - 10}"/>`
+        : `<rect class="${clase}" x="${px + 5}" y="${py - 4}" width="${L - 10}" height="8"/>`;
+      if (c.tipo === "secreta") s += texto(vertical ? px : px + L / 2, vertical ? py + L / 2 + 4 : py + 4, "S", "m-letra-blanca", 10);
+    } else if (c.tipo === "bloq") {
+      s += `<rect class="m-bloq" x="${X + 2}" y="${Y + 2}" width="${L - 4}" height="${L - 4}"/>`
+        + `<path class="m-cruz" d="M${X + 6} ${Y + 6}L${X + L - 6} ${Y + L - 6}M${X + L - 6} ${Y + 6}L${X + 6} ${Y + L - 6}"/>`;
+    } else if (c.tipo === "escalera") {
+      s += `<rect class="m-escalera" x="${X + 1}" y="${Y + 1}" width="${2 * L - 2}" height="${2 * L - 2}"/>`;
+      for (let i = 1; i < 5; i++) s += `<path class="m-peldano" d="M${X + 4} ${Y + i * 12}h${2 * L - 8}"/>`;
+    } else if (c.tipo === "foso" || c.tipo === "lanza" || c.tipo === "bloque") {
+      const sig = { foso: "F", lanza: "L", bloque: "B" }[c.tipo];
+      s += `<rect class="m-trampa" x="${X + 3}" y="${Y + 3}" width="${L - 6}" height="${L - 6}"/>`
+        + texto(X + L / 2, Y + L / 2 + 5, sig, "m-letra-blanca", 14);
+    } else if (MUEBLES_MAPA[c.tipo]) {
+      const mu = MUEBLES_MAPA[c.tipo];
+      s += `<rect class="m-mueble${c.tipo === "cofretrampa" ? " m-con-trampa" : ""}" x="${X + 2}" y="${Y + 2}" width="${w * L - 4}" height="${h * L - 4}" rx="3"/>`;
+      const giro = h > w && mu.sigla.length > 2;
+      s += giro
+        ? `<text class="m-texto" font-size="10" transform="translate(${X + w * L / 2 + 4} ${Y + h * L / 2}) rotate(-90)">${t(mu.sigla)}</text>`
+        : texto(X + w * L / 2, Y + h * L / 2 + 4, mu.sigla, "m-texto", 10);
+    }
+  }
+
+  for (const c of monstruos) {
+    const [x, y] = c.n, mo = MONSTRUOS_MAPA[c.tipo] || { sigla: "?", color: "#000" };
+    s += `<circle cx="${x * L + L / 2}" cy="${y * L + L / 2}" r="12" fill="${mo.color}"/>`
+      + texto(x * L + L / 2, y * L + L / 2 + 4, mo.sigla, "m-letra-blanca", 11);
+  }
+
+  // Letras, números y nombres van encima de todo
+  for (const c of cosas) {
+    const [x, y] = c.n, X = x * L, Y = y * L;
+    if (c.tipo === "letra") s += texto(X + L / 2, Y + L / 2 + 8, c.extra, "m-letra", 22);
+    if (c.tipo === "num") s += texto(X + L / 2, Y + L / 2 + 6, c.extra, "m-letra", c.extra.length > 2 ? 11 : 17);
+    if (c.tipo === "texto") s += texto(X + L, Y + L / 2 + 6, c.extra, "m-letra", 16);
+    if (c.tipo === "figura") s += `<circle cx="${X + L / 2}" cy="${Y + L / 2}" r="12" class="m-figura"/>` + texto(X + L / 2, Y + L / 2 + 6, "X", "m-letra-blanca", 16);
+    if (c.tipo === "figura" || c.tipo === "nombre") {
+      const nx = Math.min(Math.max(X + L / 2, 6 * c.extra.length), W * L - 6 * c.extra.length);
+      s += texto(nx, c.tipo === "figura" ? Y + L + 9 : Y - 2, c.extra, "m-nombre", 10);
+    }
+  }
+
+  return `<svg class="mapa" viewBox="-2 -2 ${W * L + 4} ${H * L + 4}" role="img" aria-label="Esquema del Mapa de la Misión ${n}">${s}</svg>`;
+}
+
+// Cuenta lo que hay que sacar de la caja para montar la Misión.
+function preparacion(n) {
+  const m = MAPAS[n];
+  if (!m) return "";
+  const cosas = leerCosas(m.cosas), monstruos = leerCosas(m.monstruos);
+  const contar = (lista, tipo) => lista.filter(c => c.tipo === tipo).length;
+  const linea = (num, texto) => num ? `<li><b>${num}</b> ${t(texto)}</li>` : "";
+  const plural = (num, uno, varios) => num === 1 ? uno : varios;
+
+  const mons = Object.entries(MONSTRUOS_MAPA)
+    .map(([k, v]) => linea(contar(monstruos, k), plural(contar(monstruos, k), v.nombre, v.nombre === "Guerrero del Terror" ? "Guerreros del Terror" : v.nombre === "Abominación" ? "Abominaciones" : v.nombre + "s")))
+    .join("");
+  const figuras = cosas.filter(c => c.tipo === "figura")
+    .map(c => `<li><b>1</b> Hechicero del Terror (hace de ${t(c.extra)}, en la X)</li>`).join("");
+  const nombres = cosas.filter(c => c.tipo === "nombre").map(c => t(c.extra));
+  const muebles = Object.entries(MUEBLES_MAPA)
+    .map(([k, v]) => { const c = contar(cosas, k); return linea(c, c === 1 ? v.nombre : v.plural || v.nombre + "s"); }).join("");
+  const bloq = contar(cosas, "bloq");
+  const fichas = [
+    linea(contar(cosas, "puerta"), plural(contar(cosas, "puerta"), "Puerta", "Puertas")),
+    linea(contar(cosas, "secreta"), plural(contar(cosas, "secreta"), "Puerta Secreta", "Puertas Secretas")),
+    linea(bloq, plural(bloq, "Casilla Bloqueada", "Casillas Bloqueadas") + " (las dobles cuentan como 2)"),
+    linea(contar(cosas, "foso"), plural(contar(cosas, "foso"), "Trampa de Foso", "Trampas de Foso")),
+    linea(contar(cosas, "lanza"), plural(contar(cosas, "lanza"), "Trampa de Lanza", "Trampas de Lanza")),
+    linea(contar(cosas, "bloque"), plural(contar(cosas, "bloque"), "Trampa de Bloque Movedizo", "Trampas de Bloque Movedizo")),
+    linea(contar(cosas, "escalera"), "Escalera")
+  ].join("");
+
+  return `
+    <div class="rejilla prep">
+      <div class="ficha"><p><b>Monstruos</b></p><ul>${mons}${figuras}</ul>
+        ${nombres.length ? `<p class="pagina">Con nombre en el Mapa: ${nombres.join(", ")}.</p>` : ""}</div>
+      <div class="ficha"><p><b>Muebles</b></p><ul>${muebles || "<li>Ninguno</li>"}</ul></div>
+      <div class="ficha"><p><b>Puertas y fichas</b></p><ul>${fichas}</ul></div>
+    </div>`;
+}
+
+const LEYENDA_MAPA = `
+  <details class="leyenda">
+    <summary>Cómo leer el esquema</summary>
+    <ul>
+      <li>Gris rayado: Roca Sólida, no se usa. Beige: pasillo. Blanco: habitación.</li>
+      <li>Rectángulo marrón sobre una pared: Puerta. Morado con "S": Puerta Secreta (no la pongas hasta que la encuentren).</li>
+      <li>Cuadro gris con aspa: Casilla Bloqueada. Rojo con F, L o B: Trampa de Foso, de Lanza o de Bloque Movedizo. Cofre en rojo: Cofre con Trampa.</li>
+      <li>Círculos: Monstruos. Go Goblin, Or Orco, Ab Abominación, Es Esqueleto, Zo Zombi, Mo Momia, GT Guerrero del Terror, Ga Gárgola. X: el Hechicero del Terror haciendo de personaje.</li>
+      <li>Muebles: Mesa, Tr Trono, Alq Banco de Alquimista, Hech Mesa de Hechicero, Lib Librería, Arm Armario, Chim Chimenea, Armas Estante de Armas, Co Cofre.</li>
+      <li>Letras grandes: las de las Notas de la Misión.</li>
+    </ul>
+  </details>`;
+
 // Elige la pantalla según la dirección y la dibuja.
 function mostrar() {
   const [seccion, a, b] = location.hash.slice(1).split("/");
@@ -267,3 +472,4 @@ function mostrar() {
 
 window.addEventListener("hashchange", mostrar);
 mostrar();
+
