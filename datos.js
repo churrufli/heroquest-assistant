@@ -421,8 +421,8 @@ const DATOS = {
   // Artefactos (Cartas de Artefacto): se encuentran en las Misiones.
   artefactos: [
     { nombre: "Armadura de Borin", efecto: "+2 Dados de Defensa sin ralentizar. Combina con Yelmo y/o Escudo. No para el Mago." },
-    { nombre: "Bastón del Mago", efecto: "Solo el Mago. Ataque 2 dados y ataca en diagonal." },
-    { nombre: "Capa de Mago", efecto: "Solo el Mago. +1 Dado de Defensa." },
+    { nombre: "Báculo Mágico (Bastón del Mago)", efecto: "Solo el Mago. Ataque 2 dados y ataca en diagonal." },
+    { nombre: "Capa de Archimago (Capa de Mago)", efecto: "Solo el Mago. +1 Dado de Defensa." },
     { nombre: "Elixir de Vida", efecto: "Devuelve la vida a un Héroe muerto con todos sus Puntos Corporales y Mentales. Un solo uso." },
     { nombre: "Espada Larga de la Fortuna", efecto: "Ataque 3 dados y en diagonal. Una vez por Misión puedes repetir 1 Dado de Ataque. No para el Mago." },
     { nombre: "Azote de Orcos", efecto: "Espada corta: ataque 2 dados; ataca dos veces si es contra un Orco. No para el Mago." },
@@ -432,7 +432,7 @@ const DATOS = {
     { nombre: "Anillo de Fortaleza", efecto: "+1 Punto Corporal." },
     { nombre: "Anillo de Hechizos", efecto: "Permite lanzar dos veces un Hechizo elegido al empezar la Misión." },
     { nombre: "Talismán de la Sabiduría", efecto: "+1 Punto Mental mientras lo lleves." },
-    { nombre: "Varita Mágica", efecto: "Permite lanzar dos Hechizos distintos en el mismo turno." },
+    { nombre: "Varita de Celeridad (Varita Mágica)", efecto: "Permite lanzar dos Hechizos distintos en el mismo turno." },
     { nombre: "Vara de Telekinesis", efecto: "Una vez por Misión: un Monstruo pierde su siguiente turno (resiste con un 6 tirando 1 Dado Rojo por Punto Mental)." }
   ],
 
