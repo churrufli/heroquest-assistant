@@ -30,6 +30,8 @@ Cuidado con las comillas y las comas: si la web se queda en blanco tras editar, 
 
 **Extraído de las cartas (PDF de cartas):** estadísticas de los 4 Héroes y de 8 Monstruos, y los 24 Hechizos (12 heroicos y 12 de Terror).
 
+**También de las cartas:** Armería (16 objetos con precio), 14 Artefactos y el contenido del mazo de Tesoro.
+
 **Pendiente de completar en `datos.js` (aparece en amarillo):**
 - Estadísticas del Hechicero del Terror: no tiene Carta de Monstruo; dependen de cada Misión.
 

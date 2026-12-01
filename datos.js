@@ -103,7 +103,8 @@ const DATOS = {
           ir: "hechizos" },
         { titulo: "3. Buscar Tesoros", pagina: "15-16",
           texto: "Solo en Habitaciones sin Monstruos, y cada Héroe una vez por Habitación. Di \"Estoy buscando un Tesoro\" y no muevas la figura. Si no hay Tesoro Especial, coge una Carta de Tesoro, léela en voz alta y anota el Oro o las Pociones. Si había una Trampa de Cofre o Mobiliario sin buscar, se activa.",
-          zargon: "Si las Notas indican un Tesoro Especial, léelo en voz alta (solo lo encuentra el primero que busque). Si sale Monstruo Errante, colócalo junto al Héroe y ataca de inmediato solo a ese Héroe. Si sale Peligro, el Héroe lee la carta y la sigue. Errantes y Peligros vuelven al mazo; barájalo antes de cada robo." },
+          zargon: "Si las Notas indican un Tesoro Especial, léelo en voz alta (solo lo encuentra el primero que busque). Si sale Monstruo Errante, colócalo junto al Héroe y ataca de inmediato solo a ese Héroe. Si sale Peligro, el Héroe lee la carta y la sigue. Errantes y Peligros vuelven al mazo; barájalo antes de cada robo.",
+          ir: "tesoro" },
         { titulo: "4. Buscar Puertas Secretas", pagina: "16-17",
           texto: "Solo si no ves ningún Monstruo. Di \"Estoy buscando Puertas Secretas\" y no te muevas. Para abrir una que encuentres, muévete junto a ella y declara que la abres.",
           zargon: "Pon una Ficha de Puerta Secreta en cada Puerta Secreta de esa Habitación o Pasillo. Cuando la abran, coloca lo que haya al otro lado." },
@@ -180,7 +181,8 @@ const DATOS = {
         { titulo: "Recuperaos", pagina: "22",
           texto: "Si completasteis la Misión y volvisteis a la Escalera, recuperáis los Puntos Corporales y Mentales Iniciales. Los Hechizos vuelven a quien los lanzó." },
         { titulo: "Visitad la Armería", pagina: "13 y 22",
-          texto: "Con vuestras Monedas de Oro podéis comprar Armas y Armaduras del mazo de Equipo (no se agotan). Restad lo gastado en la Hoja de Personaje. Consejo del manual para el Mago: ahorra, porque puede comprar pocas cosas." },
+          texto: "Con vuestras Monedas de Oro podéis comprar Armas y Armaduras del mazo de Equipo (no se agotan). Restad lo gastado en la Hoja de Personaje. Consejo del manual para el Mago: ahorra, porque puede comprar pocas cosas.",
+          ir: "equipo" },
         { titulo: "Apuntadlo todo", pagina: "22",
           texto: "Marcad la Misión completada en la Hoja de Personaje y guardad la Hoja para la próxima sesión." },
         { titulo: "Casos especiales", pagina: "22",
@@ -395,6 +397,56 @@ const DATOS = {
     { nombre: "Tormenta de Fuego", grupo: "Terror", quien: "Zargon", efecto: "3 Puntos de Daño Corporal a todos los Héroes y Monstruos de la Habitación (no a quien lo lanza). Cada víctima tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1. No se puede usar en Pasillos.", duracion: "Inmediato" }
   ],
 
+
+  // Armería (Cartas de Equipo): se compra entre Misiones. Precio en Monedas de Oro.
+  equipo: [
+    { nombre: "Daga", tipo: "Arma", efecto: "Ataque 1 dado. Puede lanzarse a un Monstruo que veas, pero se pierde.", precio: "25" },
+    { nombre: "Bastón", tipo: "Arma", efecto: "Ataque 1 dado. Ataca en diagonal. No se puede usar con Escudo.", precio: "100" },
+    { nombre: "Espada Corta", tipo: "Arma", efecto: "Ataque 2 dados. No para el Mago.", precio: "150" },
+    { nombre: "Hacha Enana", tipo: "Arma", efecto: "Ataque 2 dados. Puede lanzarse a un Monstruo que veas, pero se pierde.", precio: "200" },
+    { nombre: "Espada Ancha", tipo: "Arma", efecto: "Ataque 3 dados. No para el Mago.", precio: "250" },
+    { nombre: "Espada Larga", tipo: "Arma", efecto: "Ataque 3 dados. Ataca en diagonal. No para el Mago.", precio: "350" },
+    { nombre: "Ballesta", tipo: "Arma", efecto: "Ataque 3 dados a cualquier Monstruo que veas, pero no a uno adyacente. Flechas ilimitadas. No para el Mago.", precio: "350" },
+    { nombre: "Hacha de Batalla", tipo: "Arma", efecto: "Ataque 4 dados. No se puede usar con Escudo. No para el Mago.", precio: "450" },
+    { nombre: "Yelmo", tipo: "Armadura", efecto: "+1 Dado de Defensa. No para el Mago.", precio: "125" },
+    { nombre: "Escudo", tipo: "Armadura", efecto: "+1 Dado de Defensa. No con Hacha de Batalla ni Bastón. No para el Mago.", precio: "150" },
+    { nombre: "Cota de Malla", tipo: "Armadura", efecto: "+1 Dado de Defensa. Combina con Yelmo y/o Escudo. No para el Mago.", precio: "500" },
+    { nombre: "Brazaletes", tipo: "Armadura", efecto: "+1 Dado de Defensa. Combina con Yelmo y/o Escudo.", precio: "550" },
+    { nombre: "Coraza", tipo: "Armadura", efecto: "+2 Dados de Defensa, pero te mueves con 1 Dado Rojo. Combina con Yelmo y/o Escudo. No para el Mago.", precio: "850" },
+    { nombre: "Poción de Velocidad", tipo: "Poción", efecto: "Tiras el doble de dados la próxima vez que te muevas. Un solo uso.", precio: "200" },
+    { nombre: "Agua Bendita", tipo: "Otro", efecto: "En lugar de atacar: mata a un Muerto Viviente (Esqueleto, Zombi o Momia). Un solo uso.", precio: "400" },
+    { nombre: "Conjunto de Herramientas", tipo: "Otro", efecto: "Permite intentar desactivar Trampas descubiertas y no activadas (mira la acción Desactivar Trampas).", precio: "250" }
+  ],
+
+  // Artefactos (Cartas de Artefacto): se encuentran en las Misiones.
+  artefactos: [
+    { nombre: "Armadura de Borin", efecto: "+2 Dados de Defensa sin ralentizar. Combina con Yelmo y/o Escudo. No para el Mago." },
+    { nombre: "Bastón del Mago", efecto: "Solo el Mago. Ataque 2 dados y ataca en diagonal." },
+    { nombre: "Capa de Mago", efecto: "Solo el Mago. +1 Dado de Defensa." },
+    { nombre: "Elixir de Vida", efecto: "Devuelve la vida a un Héroe muerto con todos sus Puntos Corporales y Mentales. Un solo uso." },
+    { nombre: "Espada Larga de la Fortuna", efecto: "Ataque 3 dados y en diagonal. Una vez por Misión puedes repetir 1 Dado de Ataque. No para el Mago." },
+    { nombre: "Azote de Orcos", efecto: "Espada corta: ataque 2 dados; ataca dos veces si es contra un Orco. No para el Mago." },
+    { nombre: "Filo del Fantasma", efecto: "Daga: ataque 1 dado. Una vez por Misión, el objetivo no puede defenderse." },
+    { nombre: "Filo del Espíritu", efecto: "Ataque 3 dados, o 4 contra Muertos Vivientes. No para el Mago." },
+    { nombre: "Anillo de Retorno", efecto: "Un solo uso: devuelve a todos los Héroes que su portador vea al punto de partida de la Misión." },
+    { nombre: "Anillo de Fortaleza", efecto: "+1 Punto Corporal." },
+    { nombre: "Anillo de Hechizos", efecto: "Permite lanzar dos veces un Hechizo elegido al empezar la Misión." },
+    { nombre: "Talismán de la Sabiduría", efecto: "+1 Punto Mental mientras lo lleves." },
+    { nombre: "Varita Mágica", efecto: "Permite lanzar dos Hechizos distintos en el mismo turno." },
+    { nombre: "Vara de Telekinesis", efecto: "Una vez por Misión: un Monstruo pierde su siguiente turno (resiste con un 6 tirando 1 Dado Rojo por Punto Mental)." }
+  ],
+
+  // Cartas de Tesoro: lo que puede salir al buscar Tesoros sin Tesoro Especial.
+  tesoro: [
+    { nombre: "Oro o joyas", efecto: "15, 25, 35 (Gema) o 50 (Joyas) Monedas de Oro. Anótalo. No vuelve al mazo." },
+    { nombre: "Poción Curativa", efecto: "Bébela cuando quieras: recuperas tantos Puntos Corporales como saques en 1 Dado Rojo (sin pasar de los iniciales). No vuelve al mazo." },
+    { nombre: "Poción Heroica", efecto: "Bébela antes de atacar: haces dos ataques en lugar de uno. No vuelve al mazo." },
+    { nombre: "Poción de Defensa", efecto: "+2 Dados de Combate la próxima vez que te defiendas. No vuelve al mazo." },
+    { nombre: "Poción de Fuerza", efecto: "+2 Dados de Combate la próxima vez que ataques. No vuelve al mazo." },
+    { nombre: "Peligro", efecto: "Caes en un agujero o te alcanza una flecha: pierdes 1 Punto Corporal y acaba tu turno. Vuelve al mazo." },
+    { nombre: "Monstruo Errante", efecto: "Zargon coloca el Monstruo Errante de la Misión junto a ti y te ataca enseguida. Vuelve al mazo." },
+    { nombre: "Nada", efecto: "No encuentras nada." }
+  ],
 
   // Glosario de términos del juego (resumidos del Libro de Reglas).
   glosario: [

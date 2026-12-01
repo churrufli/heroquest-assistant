@@ -28,6 +28,9 @@ function inicio() {
       <a class="tarjeta" href="#tabla/heroes">Héroes</a>
       <a class="tarjeta" href="#tabla/monstruos">Monstruos</a>
       <a class="tarjeta" href="#tabla/hechizos">Hechizos</a>
+      <a class="tarjeta" href="#tabla/equipo">Armería</a>
+      <a class="tarjeta" href="#tabla/artefactos">Artefactos</a>
+      <a class="tarjeta" href="#tabla/tesoro">Cartas de Tesoro</a>
       <a class="tarjeta" href="#tabla/glosario">Glosario</a>
     </div>`;
 }
@@ -63,7 +66,7 @@ function guia(id, n) {
 }
 
 // Tablas de consulta con buscador. Las columnas salen de los propios datos.
-const TABLAS = { heroes: "Héroes", monstruos: "Monstruos", hechizos: "Hechizos", glosario: "Glosario" };
+const TABLAS = { heroes: "Héroes", monstruos: "Monstruos", hechizos: "Hechizos", equipo: "Armería", artefactos: "Artefactos", tesoro: "Cartas de Tesoro", glosario: "Glosario" };
 
 function tabla(nombre) {
   const filas = DATOS[nombre];
