@@ -41,13 +41,21 @@ function guia(id, n) {
   const siguiente = n < total
     ? `<a class="boton principal" href="#guia/${id}/${n + 1}">Siguiente paso →</a>`
     : `<a class="boton principal" href="#inicio">Terminado ✓</a>`;
+  // Qué hacen los Héroes y qué hace Zargon; en las guías de Zargon, él va primero.
+  const heroes = `<div class="rol heroe"><b>Héroes:</b> ${t(p.texto)}</div>`;
+  const zargon = p.zargon ? `<div class="rol zargon"><b>Zargon:</b> ${t(p.zargon)}</div>` : "";
+  // "ir" lleva a otra guía o a una tabla de consulta.
+  const ir = !p.ir ? "" : DATOS.guias.some(x => x.id === p.ir)
+    ? `<a class="boton" href="#guia/${p.ir}/1">Ver: ${t(DATOS.guias.find(x => x.id === p.ir).titulo)}</a>`
+    : `<a class="boton" href="#tabla/${p.ir}">Ver: ${TABLAS[p.ir] || p.ir}</a>`;
   return `
     <h1 class="${g.quien}">${t(g.titulo)}</h1>
     <p class="progreso">Paso ${n} de ${total}</p>
     <article class="paso">
       <h2>${t(p.titulo)}</h2>
-      <p>${t(p.texto)}</p>
-      <p class="pagina">Manual, pág. ${t(p.pagina)}</p>
+      ${g.quien === "zargon" ? zargon + heroes : heroes + zargon}
+      <p class="pagina">Libro de Reglas, pág. ${t(p.pagina)}</p>
+      ${ir}
     </article>
     <nav class="pasos">${anterior}${siguiente}</nav>`;
 }

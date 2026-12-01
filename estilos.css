@@ -74,3 +74,9 @@ h1.todos  { color: var(--todos); }
 
 /* Foco visible al navegar con teclado */
 a:focus-visible, input:focus-visible { outline: 4px solid var(--heroe); outline-offset: 2px; }
+
+/* Bloques "Héroes" y "Zargon" dentro de un paso */
+.rol { border-left: 6px solid; padding: .5rem .9rem; margin: .75rem 0; background: #fff; border-radius: 6px; }
+.rol.heroe  { border-color: var(--heroe); }
+.rol.zargon { border-color: var(--zargon); }
+.paso .boton { display: inline-block; margin-top: .5rem; }

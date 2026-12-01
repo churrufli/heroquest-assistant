@@ -6,7 +6,8 @@
  *   - Cada texto va entre comillas "así".
  *   - Separa cada elemento de una lista con una coma.
  *   - Si no sabes un dato, escribe "consultar manual": la web lo resaltará.
- * Fuente: manual de HeroQuest, edición Avalon Hill (2021), en español.
+ * Fuente: Libro de Reglas de HeroQuest, edición Avalon Hill (2021), en español.
+ * "pagina" es la página del Libro de Reglas donde se explica cada cosa.
  */
 
 const DATOS = {
@@ -17,26 +18,123 @@ const DATOS = {
 
   /*
    * GUÍAS PASO A PASO
-   * Cada guía es una secuencia que se recorre con "Siguiente paso".
-   *   quien:  "heroe", "zargon" o "todos" (solo cambia el color de la guía).
-   *   pasos:  lista de { titulo, texto, pagina }.
-   *     pagina: página del manual donde está la regla (para comprobarla).
+   * Cada guía se recorre con "Siguiente paso".
+   *   quien:  "heroe", "zargon" o "todos" (solo cambia el color).
+   *   pasos:  lista de { titulo, texto, zargon, pagina, ir }
+   *     texto:  qué hace el jugador que tiene el turno.
+   *     zargon: (opcional) qué hace Zargon en ese momento.
+   *     ir:     (opcional) id de otra guía, para mostrar un botón que lleva a ella.
    */
   guias: [
     {
       id: "preparacion",
       titulo: "Preparar la partida",
-      quien: "todos",
+      quien: "zargon",
       pasos: [
-        { titulo: "consultar manual", texto: "consultar manual", pagina: "consultar manual" }
+        { titulo: "Elegid los roles", pagina: "5",
+          texto: "Un jugador es Zargon. El resto son los Héroes: Bárbaro, Enano, Elfa y Mago. Si sois menos de cinco, alguien lleva más de un Héroe. Con menos de cuatro Héroes las Misiones son más difíciles." },
+        { titulo: "Lee la Misión en silencio", pagina: "5",
+          zargon: "Abre el Libro de Misiones (solo lo ves tú) y lee la Misión en silencio. La primera vez, juega la \"Misión 1: La Prueba\". Cada Misión tiene Texto del Pergamino, Mapa y Notas. Lee bien las Notas antes de empezar.",
+          texto: "Los Héroes esperan. No podéis ver el Libro de Misiones." },
+        { titulo: "Coloca el Tablero", pagina: "6",
+          zargon: "Tablero horizontal en la mesa, con el logotipo de HeroQuest a la derecha y de cara a ti. Aún no pongas nada encima.",
+          texto: "Ayudad a despejar la mesa." },
+        { titulo: "Cartas y Hojas de Personaje", pagina: "6",
+          zargon: "Pon las cuatro Cartas de Personaje boca arriba. Da a cada Héroe una Hoja de Personaje, algo para escribir, su Carta y su Figura.",
+          texto: "Rellena tu Hoja de Personaje con tus Puntos Corporales y Mentales Iniciales (están en tu Carta). Si quieres, ponle nombre a tu Héroe." },
+        { titulo: "Pantalla y Libro de Misiones", pagina: "7",
+          zargon: "Pon la Pantalla del Controlador entre el Tablero y tú, y el Libro de Misiones entre la Pantalla y tú.",
+          texto: "Nada que hacer." },
+        { titulo: "Separa las piezas", pagina: "7",
+          zargon: "Haz cuatro montones: Puertas, Muebles, Monstruos y Fichas. Para identificar los Monstruos, mira la última página del Libro de Misiones.",
+          texto: "Nada que hacer." },
+        { titulo: "Monta la Habitación de Inicio", pagina: "7",
+          zargon: "Mira el Mapa de la Misión y coloca solo las piezas de la Habitación de Inicio (normalmente la de la Escalera). No pongas Trampas ni Puertas Secretas, y no reveles dónde está el Tesoro.",
+          texto: "Coloca tu Figura donde indique Zargon." },
+        { titulo: "Ordena las cartas", pagina: "7",
+          zargon: "Nueve montones: Equipo, Tesoro, Artefacto, Monstruo, Hechizos de Terror, y Hechizos de Aire, Fuego, Agua y Tierra. Baraja el Tesoro boca abajo al alcance de todos. Artefactos y Hechizos de Terror, detrás de tu Pantalla. Cartas de Monstruo, boca arriba junto al Tablero.",
+          texto: "Nada que hacer." },
+        { titulo: "Repartid los Hechizos", pagina: "8",
+          texto: "El Mago elige un Grupo de Hechizos (Aire, Fuego, Agua o Tierra). Luego la Elfa elige uno de los tres que quedan. Los dos restantes son para el Mago. Primera partida: Mago Fuego, Elfa Tierra y el resto para el Mago.",
+          ir: "hechizos" },
+        { titulo: "Coloca los dados", pagina: "8",
+          zargon: "Deja 3 Dados Blancos de Combate y los 2 Dados Rojos al alcance de los Héroes. Quédate los otros 3 Dados Blancos.",
+          texto: "Nada que hacer." },
+        { titulo: "Empieza la Misión", pagina: "8 y 11",
+          zargon: "Lee en voz alta \"Un Vistazo al Mundo de HeroQuest\" (pág. 9-10) y después el Texto del Pergamino de la Misión. El Mapa y las Notas siguen siendo secretos.",
+          texto: "Escuchad el objetivo de la Misión. Empieza el Héroe sentado a la izquierda de Zargon y se sigue en el sentido de las agujas del reloj. Sugerencia: Bárbaro, Enano, Elfa y Mago (a la derecha de Zargon).",
+          ir: "turno-heroe" }
       ]
     },
     {
       id: "turno-heroe",
-      titulo: "Turno de un héroe",
+      titulo: "Turno de un Héroe",
       quien: "heroe",
       pasos: [
-        { titulo: "consultar manual", texto: "consultar manual", pagina: "consultar manual" }
+        { titulo: "Decide el orden: mover o actuar", pagina: "11",
+          texto: "Puedes moverte y luego hacer una acción, o hacer una acción y luego moverte. No puedes moverte un poco, hacer la acción y terminar de moverte." },
+        { titulo: "Muévete", pagina: "11-12",
+          texto: "Tira los 2 Dados Rojos: es el máximo de Casillas que puedes moverte. No hace falta gastarlas todas. No puedes moverte en diagonal, ni atravesar Paredes, ni pasar por encima de Monstruos. Sí puedes pasar por encima de otros Héroes. Solo entras en Habitaciones por las Puertas. No puedes terminar en la Casilla de otra figura, salvo en la Escalera o en un Foso.",
+          zargon: "Vigila el movimiento con el Mapa de la Misión. Si el Héroe pisa una Trampa oculta, detenlo.",
+          ir: "trampas" },
+        { titulo: "Mira y abre Puertas (gratis)", pagina: "12",
+          texto: "Mientras te mueves puedes mirar por un Pasillo o por una Puerta Abierta. Si estás junto a una Puerta Cerrada, pide a Zargon que la abra. Mirar y abrir Puertas no son acciones. Una Puerta abierta ya no se cierra.",
+          zargon: "Coloca las Puertas, Casillas Bloqueadas y Monstruos que el Héroe vea en línea recta. Si abre una Puerta, coloca los Monstruos, Cofres y muebles de esa Habitación. No pongas Trampas ni Puertas Secretas, y no reveles el Tesoro." },
+        { titulo: "Cosas que tampoco son acciones", pagina: "12",
+          texto: "Caer en una Trampa, beber Pociones y recoger cosas se pueden hacer en cualquier momento de tu turno y no gastan tu acción." },
+        { titulo: "Haz UNA acción", pagina: "11-20",
+          texto: "Elige una de las seis: Atacar, Lanzar un Hechizo, Buscar Tesoros, Buscar Puertas Secretas, Buscar Trampas o Desactivar Trampas. Solo una por turno (y puede que no hagas ninguna).",
+          ir: "acciones" },
+        { titulo: "Termina tu turno", pagina: "11",
+          texto: "Pasa el turno al Héroe de tu izquierda. Cuando todos los Héroes hayan jugado, es el turno de Zargon.",
+          ir: "turno-zargon" }
+      ]
+    },
+    {
+      id: "acciones",
+      titulo: "Las seis acciones del Héroe",
+      quien: "heroe",
+      pasos: [
+        { titulo: "1. Atacar", pagina: "12-14",
+          texto: "Ataca a un Monstruo adyacente (al lado, delante o detrás; no en diagonal salvo con ciertas Armas). Tira tantos Dados Blancos como indique tu Arma. Cada Calavera es 1 golpe; sin Calaveras, fallas. Solo un ataque por turno. Dagas y Ballestas atacan a distancia; Bastón y Espada Larga, en diagonal.",
+          zargon: "Defiende con el Monstruo: tira sus Dados de Defensa (Tabla de Monstruos de la Pantalla). Cada Escudo Negro bloquea 1 golpe. Si sus Puntos Corporales llegan a 0, retíralo. Si sobrevive con daño, pon una Ficha de Calavera bajo la figura por cada golpe." },
+        { titulo: "2. Lanzar un Hechizo", pagina: "14-15",
+          texto: "Solo la Elfa y el Mago, y en lugar de atacar. El objetivo (tú, otro Héroe o un Monstruo) debe estar a la vista: traza una línea recta entre los centros de ambas Casillas. Si no cruza Pared, Puerta Cerrada, Héroe ni Monstruo, lo ves. Cada Hechizo se usa una vez por Misión: descarta la carta tras lanzarlo.",
+          ir: "hechizos" },
+        { titulo: "3. Buscar Tesoros", pagina: "15-16",
+          texto: "Solo en Habitaciones sin Monstruos, y cada Héroe una vez por Habitación. Di \"Estoy buscando un Tesoro\" y no muevas la figura. Si no hay Tesoro Especial, coge una Carta de Tesoro, léela en voz alta y anota el Oro o las Pociones. Si había una Trampa de Cofre o Mobiliario sin buscar, se activa.",
+          zargon: "Si las Notas indican un Tesoro Especial, léelo en voz alta (solo lo encuentra el primero que busque). Si sale Monstruo Errante, colócalo junto al Héroe y ataca de inmediato solo a ese Héroe. Si sale Peligro, el Héroe lee la carta y la sigue. Errantes y Peligros vuelven al mazo; barájalo antes de cada robo." },
+        { titulo: "4. Buscar Puertas Secretas", pagina: "16-17",
+          texto: "Solo si no ves ningún Monstruo. Di \"Estoy buscando Puertas Secretas\" y no te muevas. Para abrir una que encuentres, muévete junto a ella y declara que la abres.",
+          zargon: "Pon una Ficha de Puerta Secreta en cada Puerta Secreta de esa Habitación o Pasillo. Cuando la abran, coloca lo que haya al otro lado." },
+        { titulo: "5. Buscar Trampas", pagina: "17",
+          texto: "Solo si no ves ningún Monstruo, y tienes que estar dentro de la Habitación. Di \"Busco Trampas\". Una vez descubierta, puedes saltarla o, en tu siguiente turno, desactivarla.",
+          zargon: "Señala qué Casillas, Cofres o muebles tienen Trampa, pero no pongas Fichas: siguen sin activar.",
+          ir: "trampas" },
+        { titulo: "6. Desactivar Trampas", pagina: "19-20",
+          texto: "Necesitas conocer la Trampa y tener un Conjunto de Herramientas (o ser el Enano). Antes de moverte, anuncia que vas a desactivarla y entra en su Casilla. Con Herramientas: tira 1 Dado de Combate; Calavera = caes y pierdes 1 Punto Corporal, Escudo = desactivada. Enano: solo falla con Escudo Negro. Una Trampa desactivada se retira." }
+      ]
+    },
+    {
+      id: "trampas",
+      titulo: "Trampas",
+      quien: "todos",
+      pasos: [
+        { titulo: "Foso", pagina: "17",
+          texto: "Si caes: 1 Punto de Daño Corporal y se acaba tu turno. Dentro del Foso puedes buscar como si fuera una Habitación aparte. Atacas y defiendes con 1 dado menos (mínimo 1), y lo mismo los Monstruos. Normalmente sales en tu siguiente turno. Un Foso activado no se puede desactivar, pero sí saltar.",
+          zargon: "Di \"¡Has caído en un Foso!\" y pon la Ficha de Foso bajo el Héroe." },
+        { titulo: "Bloque Movedizo", pagina: "18",
+          texto: "Si la activas, tira 3 Dados de Combate: cada Calavera es 1 Punto de Daño Corporal, y no puedes defenderte. Después elige avanzar o retroceder a una Casilla vacía; ahí termina tu turno. Esa Casilla queda bloqueada para siempre: no se puede saltar ni desactivar.",
+          zargon: "Pon la Ficha de Bloque Movedizo bajo el Héroe y dale 3 Dados de Combate." },
+        { titulo: "Lanza", pagina: "19",
+          texto: "Al pisarla, tira 1 Dado de Combate. Calavera: 1 Punto de Daño Corporal y se acaba tu turno. Escudo: la esquivas y sigues moviéndote. Después la Trampa desaparece para siempre (no hay ficha)." },
+        { titulo: "Cofre o Mobiliario", pagina: "19",
+          texto: "Si buscas Tesoro en una Habitación sin haber buscado antes Trampas, se activa y termina tu turno. Si la desactivas, puedes buscar Tesoro en ese Cofre o mueble en tu siguiente turno.",
+          zargon: "Aplica las consecuencias que indiquen las Notas de la Misión." },
+        { titulo: "Saltar una Trampa", pagina: "19",
+          texto: "Necesitas al menos 2 Casillas de movimiento y una Casilla libre al otro lado. Tira 1 Dado de Combate: si no sale Calavera, la saltas gastando 2 Casillas y puedes seguir. Si sale Calavera, la activas, sufres su daño, te quedas en su Casilla y se acaba tu turno. El Bloque Movedizo activado no se puede saltar." },
+        { titulo: "Los Monstruos y las Trampas", pagina: "17 y 19",
+          texto: "Los Monstruos no activan las Trampas ocultas. Con movimiento suficiente y Casilla libre al otro lado, siempre saltan un Foso. Si entran a propósito en un Foso, no sufren daño." }
       ]
     },
     {
@@ -44,41 +142,125 @@ const DATOS = {
       titulo: "Turno de Zargon",
       quien: "zargon",
       pasos: [
-        { titulo: "consultar manual", texto: "consultar manual", pagina: "consultar manual" }
+        { titulo: "Empieza tu turno", pagina: "20",
+          zargon: "Empieza cuando todos los Héroes han jugado. Puedes mover todos los Monstruos que haya en el Tablero, uno a uno.",
+          texto: "Los Héroes esperan." },
+        { titulo: "Para cada Monstruo: mover o actuar primero", pagina: "20",
+          zargon: "Cada Monstruo se mueve y hace una acción, o hace la acción y se mueve, pero no puede partir el movimiento. No usa dados para moverse: su máximo de Casillas está en la Tabla de Monstruos (Pantalla) y en su Carta. No tiene que gastarlo entero.",
+          texto: "Nada que hacer." },
+        { titulo: "Lo que un Monstruo NO puede hacer", pagina: "20",
+          zargon: "Buscar Tesoros o Puertas Secretas, moverse o atacar en diagonal, pasar por encima de Héroes, atravesar Paredes, abrir o cerrar Puertas, ni compartir Casilla.",
+          texto: "Nada que hacer." },
+        { titulo: "Acción: atacar", pagina: "20-21",
+          zargon: "Ataca a un Héroe adyacente (una vez por turno). Tira los Dados de Ataque de la Tabla de Monstruos. Cada Calavera es 1 golpe; sin Calaveras, falla.",
+          texto: "Defiéndete: tira tus Dados de Defensa (normalmente 2; menos en un Foso o con ciertos Hechizos, y más con Armadura). Cada Escudo Blanco bloquea 1 golpe. Resta el resto de tus Puntos Corporales en la Hoja." },
+        { titulo: "Acción: Hechizo de Terror", pagina: "21",
+          zargon: "En lugar de atacar, un Monstruo puede lanzar un Hechizo de Terror si las Notas de la Misión se lo asignan, y solo contra un Héroe que vea. Cada Hechizo se usa una vez por Misión.",
+          texto: "Sigue lo que diga la carta del Hechizo." },
+        { titulo: "¿Un Héroe llega a 0 Puntos Corporales?", pagina: "21-22",
+          texto: "Puedes salvarte bebiendo una Poción Curativa en ese momento, o lanzándote un Hechizo Curativo si aún no has hecho tu acción este turno. Tus compañeros ya no pueden salvarte. Si no te salvas, mueres y quedas fuera el resto de la Misión. En la siguiente Misión puedes jugar con el mismo Héroe con otro nombre. Tus cosas las puede recoger un Héroe que esté en tu Habitación; si no hay ninguno, el Monstruo se las queda y salen del juego." },
+        { titulo: "¿Te faltan Monstruos?", pagina: "22",
+          zargon: "Los Monstruos eliminados se pueden reutilizar si lo dice el Libro de Misiones. Si ya están todos los de un tipo en el Tablero, usa cualquier Monstruo del mismo color.",
+          texto: "Nada que hacer." },
+        { titulo: "Fin del turno de Zargon", pagina: "11",
+          zargon: "Cuando hayas movido los Monstruos que quieras, vuelve a jugar el primer Héroe (el de tu izquierda).",
+          texto: "Vuelve a empezar el turno de los Héroes.",
+          ir: "turno-heroe" }
       ]
     },
     {
       id: "fin-mision",
-      titulo: "Final de la misión",
+      titulo: "Final de la Misión",
       quien: "todos",
       pasos: [
-        { titulo: "consultar manual", texto: "consultar manual", pagina: "consultar manual" }
+        { titulo: "¿Cuándo termina?", pagina: "22",
+          texto: "Ganáis cuando cumplís el Objetivo y volvéis a la Escalera. La Misión acaba antes si volvéis a la Escalera sin cumplirlo o si mueren los cuatro Héroes." },
+        { titulo: "Recompensa", pagina: "22",
+          texto: "Si hay recompensa final, repartidla entre todos los Héroes." },
+        { titulo: "Recuperaos", pagina: "22",
+          texto: "Si completasteis la Misión y volvisteis a la Escalera, recuperáis los Puntos Corporales y Mentales Iniciales. Los Hechizos vuelven a quien los lanzó." },
+        { titulo: "Visitad la Armería", pagina: "13 y 22",
+          texto: "Con vuestras Monedas de Oro podéis comprar Armas y Armaduras del mazo de Equipo (no se agotan). Restad lo gastado en la Hoja de Personaje. Consejo del manual para el Mago: ahorra, porque puede comprar pocas cosas." },
+        { titulo: "Apuntadlo todo", pagina: "22",
+          texto: "Marcad la Misión completada en la Hoja de Personaje y guardad la Hoja para la próxima sesión." },
+        { titulo: "Casos especiales", pagina: "22",
+          zargon: "Si un Héroe muere con un Artefacto y tus Monstruos lo roban, ponlo como Tesoro Especial al principio de la siguiente Misión. Si la Misión acaba en desastre o queda sin terminar, modifícala antes de repetirla (con el Mapa en Blanco del final del Libro de Misiones).",
+          texto: "Nada que hacer." }
       ]
     }
   ],
 
   /* CONSULTAS RÁPIDAS */
 
-  // Héroes: atributos de la ficha de personaje.
+  // Héroes. Movimiento: todos tiran 2 Dados Rojos (pág. 11).
   heroes: [
-    { nombre: "Bárbaro", ataque: "consultar manual", defensa: "consultar manual", movimiento: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "consultar manual" },
-    { nombre: "Enano",   ataque: "consultar manual", defensa: "consultar manual", movimiento: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "consultar manual" },
-    { nombre: "Elfo",    ataque: "consultar manual", defensa: "consultar manual", movimiento: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "consultar manual" },
-    { nombre: "Mago",    ataque: "consultar manual", defensa: "consultar manual", movimiento: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "consultar manual" }
+    { nombre: "Bárbaro", arma: "Espada Ancha", ataque: "consultar manual", defensa: "consultar manual", movimiento: "2 Dados Rojos", cuerpo: "8", mente: "2",
+      notas: "El más fuerte. Empieza con el Arma más poderosa (pág. 6 y 13)." },
+    { nombre: "Enano", arma: "Espada Corta", ataque: "consultar manual", defensa: "consultar manual", movimiento: "2 Dados Rojos", cuerpo: "consultar manual", mente: "consultar manual",
+      notas: "Desactiva Trampas sin Conjunto de Herramientas y solo falla con Escudo Negro (pág. 13 y 20)." },
+    { nombre: "Elfa", arma: "Espada Corta", ataque: "consultar manual", defensa: "consultar manual", movimiento: "2 Dados Rojos", cuerpo: "consultar manual", mente: "consultar manual",
+      notas: "Empieza cada Misión con 1 Grupo de Hechizos (3 Hechizos) (pág. 13)." },
+    { nombre: "Mago", arma: "Daga", ataque: "1", defensa: "2", movimiento: "2 Dados Rojos", cuerpo: "4", mente: "6",
+      notas: "Empieza cada Misión con 3 Grupos de Hechizos (9 Hechizos). No puede llevar Armadura normal ni Armas grandes. Armadura inicial: ninguna (pág. 6 y 13)." }
   ],
 
-  // Monstruos: copia una línea por cada monstruo del manual.
+  // Monstruos del juego base (pág. 4). Las estadísticas NO están en el manual: están en la Pantalla del Controlador y en las Cartas de Monstruo.
   monstruos: [
-    { nombre: "consultar manual", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "consultar manual" }
+    { nombre: "Orco",               movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Más grandes y poderosos que los Goblins. Forman las huestes de Zargon: feroces, no los subestimes (Libro de Misiones, pág. 34)." },
+    { nombre: "Goblin",             movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Pequeños y rápidos. Poca fuerza, pero peligrosos (Libro de Misiones, pág. 34)." },
+    { nombre: "Abominación",        movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Humanoides anfibios enormes. Muy peligrosos incluso solos (Libro de Misiones, pág. 34)." },
+    { nombre: "Guerrero del Terror", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Fuertemente acorazados y a menudo con Armas encantadas (Libro de Misiones, pág. 34)." },
+    { nombre: "Hechicero del Terror", movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Esta figura representa distintos personajes, buenos o malos, según la Misión (Libro de Misiones, pág. 34)." },
+    { nombre: "Gárgola",            movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Estatua de piedra animada. Su piel de piedra la hace muy difícil de herir (Libro de Misiones, pág. 34)." },
+    { nombre: "Esqueleto",          movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Lentos pero implacables. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8)." },
+    { nombre: "Zombi",              movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Lentos y torpes. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8)." },
+    { nombre: "Momia",              movimiento: "consultar manual", ataque: "consultar manual", defensa: "consultar manual", cuerpo: "consultar manual", mente: "consultar manual", notas: "Muy difíciles de vencer en combate individual. El Hechizo Dormir no les afecta (Libro de Misiones, pág. 34; carta de Dormir, pág. 8)." }
   ],
 
-  // Hechizos: personaje = "Mago", "Elfo" o "Zargon".
+  // Hechizos. Hay 4 Grupos Heroicos de 3 Hechizos (Aire, Fuego, Agua, Tierra) y 12 de Terror.
+  // El manual solo muestra una carta de ejemplo de cada grupo; añade el resto copiando tus cartas.
   hechizos: [
-    { nombre: "consultar manual", personaje: "consultar manual", efecto: "consultar manual", duracion: "consultar manual" }
+    { nombre: "Genio", grupo: "Aire", quien: "Mago o Elfa (según reparto)",
+      efecto: "Abre cualquier Puerta del Tablero mostrando todo lo que hay en la Habitación (incluidas Trampas), o ataca con 5 Dados de Combate a un Monstruo en Línea de Visión.", duracion: "consultar manual" },
+    { nombre: "Bola de Fuego", grupo: "Fuego", quien: "Mago o Elfa (según reparto)",
+      efecto: "2 Puntos de Daño Corporal a un Monstruo. El Monstruo tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "consultar manual" },
+    { nombre: "Dormir", grupo: "Agua", quien: "Mago o Elfa (según reparto)",
+      efecto: "Un Monstruo no puede moverse, atacar ni defenderse. No funciona con Momias, Zombis ni Esqueletos.", duracion: "Hasta que se rompa: el Monstruo tira 1 Dado Rojo por cada Punto Mental; con un 6 se rompe (puede ser enseguida o en un turno posterior)." },
+    { nombre: "Cura Corporal", grupo: "Tierra", quien: "Mago o Elfa (según reparto)",
+      efecto: "Un Héroe (también tú mismo) recupera hasta 4 Puntos Corporales, sin pasar de los iniciales.", duracion: "Inmediato" },
+    { nombre: "Bola en Llamas", grupo: "Terror", quien: "Zargon",
+      efecto: "2 Puntos de Daño Corporal a un Héroe. El Héroe tira 2 Dados Rojos: cada 5 o 6 reduce el daño en 1.", duracion: "consultar manual" },
+    { nombre: "consultar manual (otros 2 de Aire)",   grupo: "Aire",   quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
+    { nombre: "consultar manual (otros 2 de Fuego)",  grupo: "Fuego",  quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
+    { nombre: "consultar manual (otros 2 de Agua)",   grupo: "Agua",   quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
+    { nombre: "consultar manual (otros 2 de Tierra)", grupo: "Tierra", quien: "Mago o Elfa", efecto: "consultar manual", duracion: "consultar manual" },
+    { nombre: "consultar manual (otros 11 de Terror)", grupo: "Terror", quien: "Zargon",     efecto: "consultar manual", duracion: "consultar manual" }
   ],
 
-  // Glosario de términos del juego.
+  // Glosario de términos del juego (resumidos del Libro de Reglas).
   glosario: [
-    { termino: "consultar manual", definicion: "consultar manual" }
+    { termino: "Adyacente", definicion: "Casilla justo al lado, delante o detrás. La diagonal no cuenta, salvo con Armas que lo permitan (pág. 12)." },
+    { termino: "Línea de Visión", definicion: "Línea recta entre los centros de dos Casillas. Si no cruza Pared, Puerta Cerrada, Héroe ni Monstruo, el objetivo es visible, aunque toque una esquina (pág. 14)." },
+    { termino: "Calavera", definicion: "Cara del Dado de Combate que cuenta como 1 golpe al atacar (pág. 13)." },
+    { termino: "Escudo Blanco", definicion: "Cara del Dado de Combate con la que un Héroe bloquea 1 golpe (pág. 21)." },
+    { termino: "Escudo Negro", definicion: "Cara del Dado de Combate con la que un Monstruo bloquea 1 golpe (pág. 13)." },
+    { termino: "Dados Rojos", definicion: "Los Héroes tiran 2 para moverse. También se usan en algunos Hechizos (pág. 11)." },
+    { termino: "Puntos Corporales", definicion: "Fuerza física. Si llegan a 0, el Héroe muere salvo que se salve (pág. 6 y 21)." },
+    { termino: "Puntos Mentales", definicion: "Sabiduría, inteligencia y resistencia a la magia (pág. 6)." },
+    { termino: "Dados de Ataque / Defensa", definicion: "Cuántos Dados de Combate tiras al atacar o defender. Cambian con Armas, Armaduras y Hechizos (pág. 6)." },
+    { termino: "Escalera", definicion: "Inicio y salida de la Misión. Solo allí estáis a salvo. Se puede compartir Casilla en ella (pág. 11)." },
+    { termino: "Casilla Bloqueada", definicion: "Muro extra. Nadie puede pasar por ella (pág. 13)." },
+    { termino: "Ficha de Calavera", definicion: "Marca el daño recibido por un Monstruo que aguanta más de un golpe (pág. 13)." },
+    { termino: "Monstruo Errante", definicion: "Aparece al sacar su carta al buscar Tesoro. Ataca enseguida al Héroe que buscaba. Las Notas de la Misión dicen cuál es (pág. 15)." },
+    { termino: "Peligro", definicion: "Carta del mazo de Tesoro con un efecto negativo. Se lee y se sigue (pág. 15)." },
+    { termino: "Tesoro Especial", definicion: "Tesoro descrito en las Notas de la Misión. Solo lo encuentra el primer Héroe que busque en esa Habitación (pág. 15)." },
+    { termino: "Artefacto", definicion: "Tesoro Especial con poderes (Armas, Armaduras u objetos). Se puede dar a otro Héroe en tu turno (pág. 16)." },
+    { termino: "Poción", definicion: "Se bebe en cualquier momento, incluso varias a la vez. Solo puedes darla a otro Héroe en tu turno (pág. 16)." },
+    { termino: "Armería", definicion: "Entre Misiones, se compran Armas y Armaduras del mazo de Equipo con Monedas de Oro (pág. 13)." },
+    { termino: "Texto del Pergamino", definicion: "Parte de la Misión que Zargon lee en voz alta al principio (pág. 5)." },
+    { termino: "Notas de la Misión", definicion: "Información secreta de Zargon sobre Habitaciones, Tesoros y Trampas (pág. 5)." },
+    { termino: "Grupo de Hechizos", definicion: "Tres Hechizos de un mismo elemento: Aire, Fuego, Agua o Tierra (pág. 8)." },
+    { termino: "Hechizo de Terror", definicion: "Hechizo de Zargon. Lo lanzan los Monstruos que indiquen las Notas de la Misión (pág. 21)." },
+    { termino: "Conjunto de Herramientas", definicion: "Equipo de la Armería necesario para desactivar Trampas (el Enano no lo necesita) (pág. 19)." }
   ]
 };
