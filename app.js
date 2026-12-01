@@ -20,6 +20,7 @@ function inicio() {
     `<a class="tarjeta ${g.quien}" href="#guia/${g.id}/1">${t(g.titulo)}</a>`).join("");
   return `
     <a class="tarjeta jugar" href="#partida">▶ ${P ? "Continuar partida" : "Jugar partida"}</a>
+    <a class="tarjeta zargon" href="#misiones">Misiones (solo Zargon)</a>
     <h2>Reglas paso a paso</h2>
     <div class="rejilla">${guias}</div>
     <h2>Consultas rápidas</h2>
@@ -91,6 +92,36 @@ pantalla.addEventListener("input", e => {
 });
 
 /*
+ * MISIONES (solo Zargon): lista y ficha de cada Misión.
+ */
+function misiones() {
+  return `
+    <h1 class="zargon">Misiones</h1>
+    <p class="recordatorio">Solo para Zargon: aquí están los secretos de cada Misión.</p>
+    <div class="lista">${DATOS.misiones.map(m =>
+      `<a class="tarjeta zargon" href="#mision/${m.numero}">${m.numero}. ${t(m.titulo)}</a>`).join("")}
+    </div>`;
+}
+
+function mision(n) {
+  const m = DATOS.misiones.find(x => x.numero === Number(n));
+  if (!m) return misiones();
+  const personajes = (m.personajes || []).map(c => `
+    <div class="ficha"><p><b>${t(c.nombre)}</b></p>
+      <p>Movimiento ${t(c.movimiento)} · Ataque ${t(c.ataque)} · Defensa ${t(c.defensa)} · Cuerpo ${t(c.cuerpo)} · Mente ${t(c.mente)}</p></div>`).join("");
+  return `
+    <p class="progreso">Misión ${m.numero} · Libro de Misiones, pág. ${t(m.pagina)}</p>
+    <h1 class="zargon">${t(m.titulo)}</h1>
+    <div class="rol heroe"><b>Objetivo (lee el Texto del Pergamino en voz alta):</b> ${t(m.objetivo)}</div>
+    <div class="rol zargon"><b>Monstruo Errante:</b> ${t(m.errante)}</div>
+    <h2>Notas de la Misión</h2>
+    <ul class="notas">${m.notas.map(x => `<li>${t(x)}</li>`).join("")}</ul>
+    ${personajes ? `<h2>Personajes especiales</h2>${personajes}` : ""}
+    <p class="recordatorio">Usa siempre el Mapa del Libro de Misiones para colocar Monstruos, Trampas y Puertas.</p>
+    <a class="boton" href="#misiones">← Todas las Misiones</a>`;
+}
+
+/*
  * ACOMPAÑANTE DE PARTIDA
  * P guarda la partida en curso: quién juega, a quién le toca, la ronda
  * y lo que ya se ha marcado en este turno. Se guarda en el navegador
@@ -113,6 +144,10 @@ function preparar() {
     <h1>Nueva partida</h1>
     <p>Marca los Héroes que juegan. El orden de turno es este, y Zargon juega el último.</p>
     <form id="preparar">${casillas}
+      <label class="buscador">Misión (opcional)
+        <select name="mision"><option value="">Sin elegir</option>${DATOS.misiones.map(m =>
+          `<option value="${m.numero}">${m.numero}. ${t(m.titulo)}</option>`).join("")}</select>
+      </label>
       <button class="boton principal grande">Empezar la Misión</button>
     </form>
     <p><a href="#guia/preparacion/1">¿Primera vez? Mira cómo preparar la partida</a></p>`;
@@ -145,9 +180,15 @@ function turno() {
   }
 
   const siguiente = P.jugadores[(P.turno + 1) % P.jugadores.length];
+  // Misión en juego: los Héroes ven el título; Zargon, además, el Errante y sus notas.
+  const m = DATOS.misiones.find(x => x.numero === P.mision);
+  const infoMision = !m ? "" : esZargon
+    ? `<p class="rol zargon">Misión ${m.numero}: ${t(m.titulo)} · Monstruo Errante: ${t(m.errante)} · <a href="#mision/${m.numero}">Notas de la Misión</a></p>`
+    : `<p class="progreso">Misión ${m.numero}: ${t(m.titulo)}</p>`;
   return `
     <p class="progreso">Ronda ${P.ronda}</p>
     <h1 class="${esZargon ? "zargon" : "heroe"}">Le toca a: ${t(quien)}</h1>
+    ${infoMision}
     <div class="lista-turno">${lista}</div>
     ${acciones}
     <p class="recordatorio">${t(esZargon ? DATOS.partida.recordatorioZargon : DATOS.partida.recordatorioHeroe)}</p>
@@ -190,9 +231,10 @@ pantalla.addEventListener("change", e => {
 pantalla.addEventListener("submit", e => {
   if (e.target.id !== "preparar") return;
   e.preventDefault();
-  const heroes = [...e.target.querySelectorAll("input:checked")].map(i => i.value);
+  const heroes = [...e.target.querySelectorAll("input[name=heroe]:checked")].map(i => i.value);
   if (!heroes.length) return;
-  P = { jugadores: [...heroes, "Zargon"], turno: 0, ronda: 1, hechos: {}, accion: null };
+  const mision = Number(e.target.elements.mision.value) || null;
+  P = { jugadores: [...heroes, "Zargon"], turno: 0, ronda: 1, hechos: {}, accion: null, mision };
   guardar(); mostrar();
 });
 
@@ -213,6 +255,8 @@ function mostrar() {
   if (seccion === "guia") pantalla.innerHTML = guia(a, b);
   else if (seccion === "tabla") pantalla.innerHTML = tabla(a);
   else if (seccion === "partida") pantalla.innerHTML = turno();
+  else if (seccion === "misiones") pantalla.innerHTML = misiones();
+  else if (seccion === "mision") pantalla.innerHTML = mision(a);
   else pantalla.innerHTML = inicio();
   pantalla.focus(); // para lectores de pantalla y teclado
   window.scrollTo(0, 0);

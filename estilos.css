@@ -95,3 +95,8 @@ a:focus-visible, input:focus-visible { outline: 4px solid var(--heroe); outline-
 .recordatorio { background: var(--falta); border-radius: 8px; padding: .6rem .9rem; font-size: 1rem; }
 .pasos .boton { flex: 1; text-align: center; }
 button:focus-visible { outline: 4px solid var(--heroe); outline-offset: 2px; }
+
+/* Misiones */
+.tarjeta.zargon { color: var(--zargon); }
+.notas li { margin: .5rem 0; }
+.buscador select { display: block; width: 100%; margin-top: .3rem; padding: .8rem; font: inherit; border: 2px solid var(--borde); border-radius: 8px; background: #fff; }

@@ -212,6 +212,133 @@ const DATOS = {
     recordatorioZargon: "Los Monstruos no pueden: moverse o atacar en diagonal, pasar por encima de Héroes, atravesar Paredes, abrir Puertas, buscar ni compartir Casilla. No activan Trampas."
   },
 
+  /*
+   * MISIONES (solo para Zargon)
+   * Resumen de cada Misión del Libro de Misiones. Para jugar, usa siempre el Mapa del libro.
+   *   pagina:     página del Libro de Misiones.
+   *   objetivo:   qué deben conseguir los Héroes (resumen del Texto del Pergamino).
+   *   errante:    Monstruo Errante de la Misión.
+   *   notas:      reglas y sorpresas de la Misión (las letras son las del Mapa).
+   *   personajes: (opcional) personajes especiales con sus características.
+   */
+  misiones: [
+    { numero: 1, titulo: "La Prueba", pagina: "5", errante: "Orco",
+      objetivo: "Entrar en las catacumbas de la tumba de Fellmarg y destruir a Verag, la Gárgola.",
+      notas: [
+        "Puedes decirles que no hay Trampas ni Puertas Secretas, pero que es una Misión difícil y deben jugar en equipo.",
+        "A. Las Armas del estante están rotas: nada de valor.",
+        "B. Cofre vacío.",
+        "C. La Momia guardiana de la tumba tira 4 Dados de Ataque en lugar de 3.",
+        "D. Primer Héroe que busque Tesoros: 84 Monedas de Oro.",
+        "E. Primer Héroe que busque Tesoros: 120 Monedas de Oro."
+      ] },
+    { numero: 2, titulo: "El Rescate de Sir Ragnar", pagina: "7", errante: "Orco",
+      objetivo: "Encontrar a Sir Ragnar y llevarlo vivo a la Escalera. Recompensa: 240 Monedas de Oro a repartir (nada si muere).",
+      notas: [
+        "Al encontrar a Sir Ragnar suena una alarma: coloca todos los Monstruos, Puertas y Muebles restantes; todas las Puertas quedan abiertas.",
+        "Sir Ragnar es la figura del Hechicero del Terror. Lo mueve el Héroe que abrió la Celda: tras su turno, tira 1 Dado Rojo. No ataca, defiende con 2 dados y le quedan 2 Puntos Corporales.",
+        "No se pueden buscar Tesoros en la Celda.",
+        "A. Cofre con Trampa de aguja envenenada: quien busque sin desactivarla pierde 1 Punto Corporal. Está vacío.",
+        "B. Primer Héroe que busque: 60 Monedas de Oro y una Poción Curativa (hasta 4 Puntos Corporales)."
+      ] },
+    { numero: 3, titulo: "La Guarida del Caudillo Orco", pagina: "9", errante: "Orco",
+      objetivo: "Eliminar a Ulag, el caudillo orco. Recompensa: 180 Monedas de Oro a repartir; cada Tesoro lo conserva quien lo encuentra.",
+      notas: [
+        "Ulag es la figura del Orco con la Espada Larga.",
+        "A. Armería de los Orcos: el primer Héroe que busque encuentra un Bastón (como el de la Armería).",
+        "B. Primer Héroe que busque: 24 Monedas de Oro y una Poción Curativa (hasta 4 Puntos Corporales)."
+      ],
+      personajes: [ { nombre: "Ulag", movimiento: "10", ataque: "4", defensa: "5", cuerpo: "2", mente: "3" } ] },
+    { numero: 4, titulo: "El Oro del Príncipe Magnus", pagina: "11", errante: "Abominación",
+      objetivo: "Recuperar los tres cofres robados por los orcos de Gulthor, un Guerrero del Terror. Recompensa: 240 Monedas de Oro.",
+      notas: [
+        "A. Los tres Cofres del príncipe (250 Monedas de Oro cada uno). Un Héroe solo puede llevar uno, y mientras lo lleva se mueve con 1 Dado Rojo.",
+        "Los Héroes no pueden quedarse el Oro de los Cofres."
+      ] },
+    { numero: 5, titulo: "El Laberinto de Melar", pagina: "13", errante: "Zombi",
+      objetivo: "Encontrar el Talismán de la Sabiduría en el laboratorio de Melar, con cuidado de las Trampas.",
+      notas: [
+        "A. Primer Héroe que busque: frasco con Poción Curativa (hasta 2 Puntos Corporales).",
+        "B. La Gárgola parece una estatua: solo cobra vida cuando un Héroe abre la Puerta a la siguiente Habitación. Es invulnerable hasta que se mueva o ataque.",
+        "C. Cofre con gas tóxico: quien busque sin desactivar pierde 2 Puntos Corporales. Contiene 144 Monedas de Oro.",
+        "D. Primer Héroe que busque: el Talismán de la Sabiduría (Carta de Artefacto).",
+        "E. Buscar Puertas Secretas no encuentra nada. Buscar Tesoros encuentra la Llave de Melar: el trono se aparta y revela una Puerta Secreta."
+      ] },
+    { numero: 6, titulo: "El Legado del Caudillo Orco", pagina: "15", errante: "Abominación",
+      objetivo: "Los Héroes están presos en las mazmorras de Grak: recuperar su equipo y escapar por la Escalera.",
+      notas: [
+        "Empiezan en la Celda, donde no se pueden buscar Tesoros. Sin equipo ni Hechizos hasta recuperarlo: atacan con 1 dado y defienden con 2.",
+        "A. El equipo está en el Armario: se encuentra al buscar Tesoros. Cada Héroe debe entrar a recoger lo suyo y entonces recupera sus Hechizos.",
+        "B. Escalera a la libertad: el Héroe que llega ha escapado.",
+        "Grak es una figura de Orco con un Bastón y la Capa de Archimago. Si muere, dale la Carta de Artefacto (interesa al Mago). Puede lanzar Miedo, Dormir y Tempestad (uno por turno, en lugar de atacar)."
+      ],
+      personajes: [ { nombre: "Grak", movimiento: "8", ataque: "4", defensa: "4", cuerpo: "3", mente: "3" } ] },
+    { numero: 7, titulo: "El Mago Perdido", pagina: "17", errante: "Momia",
+      objetivo: "Averiguar qué le ha pasado a Wardoz, el Mago del Rey. Recompensa: 100 Monedas de Oro a cada Héroe al volver a la Escalera.",
+      notas: [
+        "A. Estos Guerreros del Terror son de piedra: tiran 1 Dado de Defensa extra.",
+        "B. Sala de Armas: el primer Héroe que busque encuentra la Armadura de Borin (Carta de Artefacto).",
+        "C. Cofre con aguja envenenada: quien busque sin desactivar pierde 2 Puntos Corporales. Dentro, un líquido púrpura (no digas qué es): si lo bebe, se vuelve estatua 5 turnos, sin moverse pero invulnerable.",
+        "D. El Zombi con túnica es Wardoz. Tras destruirlo, el primer Héroe que busque encuentra 144 Monedas de Oro y papeles que explican que la Magia del Terror lo convirtió en Zombi."
+      ] },
+    { numero: 8, titulo: "La Magia de Fuego", pagina: "19", errante: "Abominación",
+      objetivo: "Destruir a Balur, el mago del fuego, en Darkfire Crag. Recompensa: 100 Monedas de Oro a cada Héroe.",
+      notas: [
+        "Balur es la figura del Hechicero del Terror. Los Hechizos de fuego no le afectan.",
+        "Hechizos de Balur (una vez cada uno): Bola en Llamas, Tormenta de Fuego, Tempestad, Invocar Orcos, Miedo y Huida Fugaz. Huida Fugaz lo lleva a la Casilla XX; no lo pongas allí hasta que los Héroes abran la Puerta.",
+        "A. Cofre: 150 Monedas de Oro y la Varita de Celeridad (Carta de Artefacto)."
+      ],
+      personajes: [ { nombre: "Balur", movimiento: "8", ataque: "2", defensa: "5", cuerpo: "3", mente: "7" } ] },
+    { numero: 9, titulo: "La Carrera Contra el Tiempo", pagina: "21", errante: "Abominación",
+      objetivo: "Un guía traidor os ha abandonado en un laberinto: escapar volviendo a la Escalera.",
+      notas: [
+        "A. Habitación donde empiezan los Héroes.",
+        "B. Cada uno de estos Cofres tiene 100 Monedas de Oro.",
+        "C. Cofre con gas tóxico: quien busque sin desactivar pierde 3 Puntos Corporales. Dentro está el Elixir de Vida (Carta de Artefacto)."
+      ] },
+    { numero: 10, titulo: "El Castillo Misterioso", pagina: "23", errante: "El Fantasma de Ollar: se ríe a carcajadas y desaparece",
+      objetivo: "Encontrar la entrada a la mina de oro bajo el castillo mágico de Ollar.",
+      notas: [
+        "Al cruzar una Puerta, el Héroe se detiene, tira 2 Dados Rojos y se teletransporta a la Casilla con ese número. Si está ocupada, quien estaba pierde 1 Punto Corporal y se teletransporta también. Solo una Puerta por turno.",
+        "A. Si caen los dos Guerreros del Terror, el primer Héroe que busque encuentra el Anillo del Retorno (Carta de Artefacto).",
+        "B. Entrada a la mina: quien entre puede coger 5.000 Monedas de Oro, pero mientras las lleve no ataca ni defiende. Si las suelta, desaparecen.",
+        "Termina al eliminar todos los Monstruos o cuando todos vuelven a la Escalera (con una tirada de 2 o 12). Al final, revela que el Oro de la mina es falso."
+      ] },
+    { numero: 11, titulo: "El Bastión del Terror", pagina: "25", errante: "Abominación",
+      objetivo: "Arrasar la fortaleza de orcos y goblins. Recompensa por cada Monstruo eliminado: Goblin 10, Orco 20, Abominación 30 y Guerrero del Terror 50 Monedas de Oro.",
+      notas: [
+        "A. Armería: el primer Héroe que busque encuentra un Escudo (como el de la Armería).",
+        "B. La Gárgola parece una estatua. El Cofre es una Trampa: si buscan Tesoros sin desactivarla, la Gárgola despierta y ataca. Es invulnerable hasta que se mueva o ataque.",
+        "C. Este Guerrero del Terror lleva el Azote de Orcos: quien lo mate se lo queda (Carta de Artefacto)."
+      ] },
+    { numero: 12, titulo: "Barak Tor: La Tumba del Señor de los Brujos", pagina: "27", errante: "Esqueleto",
+      objetivo: "Recuperar la Estrella de Occidente de la tumba del Señor de los Brujos. Recompensa: 200 Monedas de Oro a repartir.",
+      notas: [
+        "A. Puertas falsas: no se abren.",
+        "B. La Estrella de Occidente está en la mano del Zombi.",
+        "C. Bloque Movedizo especial: no se activa al pisarlo; se derrumba tras pasar el último Héroe y corta para siempre el camino a la Escalera.",
+        "D. Tumba: el Señor de los Brujos despierta cuando entra el primer Héroe (figura del Hechicero del Terror). Lee el aviso del libro a los jugadores.",
+        "E. Primer Héroe que busque: el Báculo Mágico, tras la librería (Carta de Artefacto).",
+        "Señor de los Brujos: solo le daña el Filo del Espíritu. Se mueve 1 Casilla por turno y ataca con 2 dados. Hechizos: Invocar Muertos Vivientes, Miedo, Dominación y Bola en Llamas."
+      ] },
+    { numero: 13, titulo: "En Busca del Filo del Espíritu", pagina: "29", errante: "Guerrero del Terror",
+      objetivo: "Encontrar el Filo del Espíritu en un templo en ruinas y ponerlo a salvo.",
+      notas: [
+        "Bloques Movedizos distintos: quien cae tira 1 Dado Rojo y con 4, 5 o 6 pierde 1 Punto Corporal (con Yelmo, solo con 6). No afectan a Monstruos, no se ponen Fichas y no bloquean el paso.",
+        "A. Primer Héroe que busque: el Filo del Espíritu (Carta de Artefacto).",
+        "B. Cofre: 200 Monedas de Oro."
+      ] },
+    { numero: 14, titulo: "Retorno a Barak Tor", pagina: "31", errante: "Momia",
+      objetivo: "Volver a Barak Tor y derrotar al Señor de los Brujos con el Filo del Espíritu.",
+      notas: [
+        "A. La Tumba está vacía.",
+        "El Señor de los Brujos (figura del Hechicero del Terror) solo puede ser dañado por el Filo del Espíritu. Hechizos: Invocar Muertos Vivientes, Miedo (dos veces), Bola en Llamas, Dominación y Tempestad.",
+        "Si lo derrotan, deja el Anillo de Hechizos (Carta de Artefacto).",
+        "Al completarla, los Héroes supervivientes reciben el título de Campeón."
+      ],
+      personajes: [ { nombre: "Señor de los Brujos", movimiento: "10", ataque: "5", defensa: "6", cuerpo: "4", mente: "6" } ] }
+  ],
+
   /* CONSULTAS RÁPIDAS */
 
   // Héroes. Movimiento: todos tiran 2 Dados Rojos (pág. 11).
