@@ -128,3 +128,13 @@ button:focus-visible { outline: 4px solid var(--heroe); outline-offset: 2px; }
 .leyenda summary { font-weight: bold; cursor: pointer; }
 .prep ul { margin: .3rem 0; padding-left: 1.2rem; }
 .prep .ficha b { text-transform: none; }
+
+/* Aviso de web no oficial, al pie */
+.aviso-legal {
+  max-width: 46rem;
+  margin: 2rem auto 1rem;
+  padding: 0 1rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-align: center;
+}

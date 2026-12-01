@@ -36,4 +36,10 @@ Cuidado con las comillas y las comas: si la web se queda en blanco tras editar, 
 **Pendiente de completar en `datos.js` (aparece en amarillo):**
 - Nada imprescindible. El Hechicero del Terror no tiene estadísticas fijas: su ficha lista sus apariciones en las Misiones.
 
-El manual no se sube al repositorio porque tiene copyright de Hasbro.
+## Derechos de autor
+
+Es una ayuda no oficial para quien ya tiene el juego. HeroQuest es una marca de Hasbro y la web no está relacionada con Hasbro ni con Avalon Hill.
+
+- No se suben el manual, los libros ni imágenes o escaneos de cartas, mapas o ilustraciones.
+- Las reglas, misiones, cartas y hechizos están resumidos con palabras propias. No se copian los textos para leer en voz alta (Texto del Pergamino, "Un Vistazo al Mundo de HeroQuest") ni las descripciones de las cartas.
+- Se mantienen los datos de juego (nombres, números, objetivos) porque hacen falta para usar la web, siempre junto al juego original.
