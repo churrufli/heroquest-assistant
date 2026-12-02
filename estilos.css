@@ -101,30 +101,16 @@ button:focus-visible { outline: 4px solid var(--heroe); outline-offset: 2px; }
 .notas li { margin: .5rem 0; }
 .buscador select { display: block; width: 100%; margin-top: .3rem; padding: .8rem; font: inherit; border: 2px solid var(--borde); border-radius: 8px; background: #fff; }
 
-/* Mapa de la Misión (esquema propio dibujado en SVG) */
-.mapa-caja { overflow-x: auto; background: #fff; border: 2px solid var(--borde); border-radius: 10px; padding: .4rem; }
-.mapa { display: block; width: 100%; min-width: 34rem; height: auto; font-family: Arial, Helvetica, sans-serif; }
-.m-roca { fill: #b9a9ab; }
-.m-pasillo { fill: #e9dfcc; stroke: #cdbfa6; stroke-width: .5; }
-.m-suelo { fill: #fbf8f2; stroke: #ddd3c4; stroke-width: .5; }
-.m-pared { stroke: #4a1414; stroke-width: 3.5; stroke-linecap: square; fill: none; }
-.m-borde { fill: none; stroke: #4a1414; stroke-width: 3; }
-.m-puerta { fill: #a8683a; stroke: #4a1414; stroke-width: 1.5; }
-.m-secreta { fill: #7b3fa0; stroke: #3a1450; stroke-width: 1.5; }
-.m-bloq { fill: #5c5c5c; }
-.m-cruz { stroke: #fff; stroke-width: 2; }
-.m-escalera { fill: #7a1616; }
-.m-peldano { stroke: #f4e9d0; stroke-width: 2; }
-.m-trampa { fill: #c0392b; }
-.m-mueble { fill: #e8d3a9; stroke: #7a5a2a; stroke-width: 1.5; }
-.m-con-trampa { fill: #f2a08f; stroke: #c0392b; stroke-width: 2.5; }
-.m-figura { fill: #7a1616; }
-.mapa text { text-anchor: middle; font-weight: bold; }
-.m-texto { fill: #4a3410; }
-.m-letra { fill: #7a1616; stroke: #fff; stroke-width: 3; paint-order: stroke; }
-.m-letra-blanca { fill: #fff; }
-.m-nombre { fill: #7a1616; stroke: #fff; stroke-width: 2.5; paint-order: stroke; }
-.leyenda { margin: .75rem 0; background: #fffaf0; border: 2px solid var(--borde); border-radius: 10px; padding: .5rem 1rem; font-size: 1rem; }
-.leyenda summary { font-weight: bold; cursor: pointer; }
+/* Piezas de cada Misión */
 .prep ul { margin: .3rem 0; padding-left: 1.2rem; }
 .prep .ficha b { text-transform: none; }
+
+/* Aviso de web no oficial, al pie */
+.aviso-legal {
+  max-width: 46rem;
+  margin: 2rem auto 1rem;
+  padding: 0 1rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-align: center;
+}

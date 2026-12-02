@@ -227,17 +227,17 @@ const DATOS = {
     { numero: 1, titulo: "La Prueba", pagina: "5", errante: "Orco",
       objetivo: "Entrar en las catacumbas de la tumba de Fellmarg y destruir a Verag, la Gárgola.",
       notas: [
-        "Puedes decirles que no hay Trampas ni Puertas Secretas, pero que es una Misión difícil y deben jugar en equipo.",
+        "Si quieres, avisa a los Héroes de que esta Misión no tiene Trampas ni Puertas Secretas, aunque les costará y necesitan cooperar.",
         "A. Las Armas del estante están rotas: nada de valor.",
         "B. Cofre vacío.",
-        "C. La Momia guardiana de la tumba tira 4 Dados de Ataque en lugar de 3.",
+        "C. La Momia que vigila la tumba ataca con 4 dados (uno más de lo normal).",
         "D. Primer Héroe que busque Tesoros: 84 Monedas de Oro.",
         "E. Primer Héroe que busque Tesoros: 120 Monedas de Oro."
       ] },
     { numero: 2, titulo: "El Rescate de Sir Ragnar", pagina: "7", errante: "Orco",
       objetivo: "Encontrar a Sir Ragnar y llevarlo vivo a la Escalera. Recompensa: 240 Monedas de Oro a repartir (nada si muere).",
       notas: [
-        "Al encontrar a Sir Ragnar suena una alarma: coloca todos los Monstruos, Puertas y Muebles restantes; todas las Puertas quedan abiertas.",
+        "Cuando los Héroes dan con Sir Ragnar, salta la alarma: pon ya en el Tablero el resto de Monstruos, Puertas y Muebles, con todas las Puertas abiertas.",
         "Sir Ragnar es la figura del Hechicero del Terror. Lo mueve el Héroe que abrió la Celda: tras su turno, tira 1 Dado Rojo. No ataca, defiende con 2 dados y le quedan 2 Puntos Corporales.",
         "No se pueden buscar Tesoros en la Celda.",
         "A. Cofre con Trampa de aguja envenenada: quien busque sin desactivarla pierde 1 Punto Corporal. Está vacío.",
@@ -246,8 +246,8 @@ const DATOS = {
     { numero: 3, titulo: "La Guarida del Caudillo Orco", pagina: "9", errante: "Orco",
       objetivo: "Eliminar a Ulag, el caudillo orco. Recompensa: 180 Monedas de Oro a repartir; cada Tesoro lo conserva quien lo encuentra.",
       notas: [
-        "Ulag es la figura del Orco con la Espada Larga.",
-        "A. Armería de los Orcos: el primer Héroe que busque encuentra un Bastón (como el de la Armería).",
+        "Para Ulag usa el Orco que lleva Espada Larga.",
+        "A. Armería orca: quien busque primero se lleva un Bastón (igual que el de la Armería).",
         "B. Primer Héroe que busque: 24 Monedas de Oro y una Poción Curativa (hasta 4 Puntos Corporales)."
       ],
       personajes: [ { nombre: "Ulag", movimiento: "10", ataque: "4", defensa: "5", cuerpo: "2", mente: "3" } ] },
@@ -286,8 +286,8 @@ const DATOS = {
     { numero: 8, titulo: "La Magia de Fuego", pagina: "19", errante: "Abominación",
       objetivo: "Destruir a Balur, el mago del fuego, en Darkfire Crag. Recompensa: 100 Monedas de Oro a cada Héroe.",
       notas: [
-        "Balur es la figura del Hechicero del Terror. Los Hechizos de fuego no le afectan.",
-        "Hechizos de Balur (una vez cada uno): Bola en Llamas, Tormenta de Fuego, Tempestad, Invocar Orcos, Miedo y Huida Fugaz. Huida Fugaz lo lleva a la Casilla XX; no lo pongas allí hasta que los Héroes abran la Puerta.",
+        "Para Balur usa el Hechicero del Terror. Es inmune a los Hechizos de fuego.",
+        "Balur puede usar una vez cada uno: Bola en Llamas, Tormenta de Fuego, Tempestad, Invocar Orcos, Miedo y Huida Fugaz. Con Huida Fugaz salta a la Casilla XX del Mapa; no pongas su figura ahí hasta que abran esa Puerta.",
         "A. Cofre: 150 Monedas de Oro y la Varita de Celeridad (Carta de Artefacto)."
       ],
       personajes: [ { nombre: "Balur", movimiento: "8", ataque: "2", defensa: "5", cuerpo: "3", mente: "7" } ] },
@@ -304,7 +304,7 @@ const DATOS = {
         "Al cruzar una Puerta, el Héroe se detiene, tira 2 Dados Rojos y se teletransporta a la Casilla con ese número. Si está ocupada, quien estaba pierde 1 Punto Corporal y se teletransporta también. Solo una Puerta por turno.",
         "A. Si caen los dos Guerreros del Terror, el primer Héroe que busque encuentra el Anillo del Retorno (Carta de Artefacto).",
         "B. Entrada a la mina: quien entre puede coger 5.000 Monedas de Oro, pero mientras las lleve no ataca ni defiende. Si las suelta, desaparecen.",
-        "Termina al eliminar todos los Monstruos o cuando todos vuelven a la Escalera (con una tirada de 2 o 12). Al final, revela que el Oro de la mina es falso."
+        "Se acaba cuando no queda ningún Monstruo o cuando todos han vuelto a la Escalera (necesitan sacar 2 o 12 al cruzar una Puerta). Al terminar, cuéntales que el Oro de la mina no era de verdad."
       ] },
     { numero: 11, titulo: "El Bastión del Terror", pagina: "25", errante: "Abominación",
       objetivo: "Arrasar la fortaleza de orcos y goblins. Recompensa por cada Monstruo eliminado: Goblin 10, Orco 20, Abominación 30 y Guerrero del Terror 50 Monedas de Oro.",
@@ -317,11 +317,11 @@ const DATOS = {
       objetivo: "Recuperar la Estrella de Occidente de la tumba del Señor de los Brujos. Recompensa: 200 Monedas de Oro a repartir.",
       notas: [
         "A. Puertas falsas: no se abren.",
-        "B. La Estrella de Occidente está en la mano del Zombi.",
+        "B. El Zombi sujeta la Estrella de Occidente.",
         "C. Bloque Movedizo especial: no se activa al pisarlo; se derrumba tras pasar el último Héroe y corta para siempre el camino a la Escalera.",
         "D. Tumba: el Señor de los Brujos despierta cuando entra el primer Héroe (figura del Hechicero del Terror). Lee el aviso del libro a los jugadores.",
         "E. Primer Héroe que busque: el Báculo Mágico, tras la librería (Carta de Artefacto).",
-        "Señor de los Brujos: solo le daña el Filo del Espíritu. Se mueve 1 Casilla por turno y ataca con 2 dados. Hechizos: Invocar Muertos Vivientes, Miedo, Dominación y Bola en Llamas."
+        "Señor de los Brujos: nada le hace daño salvo el Filo del Espíritu. Avanza 1 Casilla por turno y ataca con 2 dados. Puede lanzar Invocar Muertos Vivientes, Miedo, Dominación y Bola en Llamas."
       ] },
     { numero: 13, titulo: "En Busca del Filo del Espíritu", pagina: "29", errante: "Guerrero del Terror",
       objetivo: "Encontrar el Filo del Espíritu en un templo en ruinas y ponerlo a salvo.",
@@ -334,9 +334,9 @@ const DATOS = {
       objetivo: "Volver a Barak Tor y derrotar al Señor de los Brujos con el Filo del Espíritu.",
       notas: [
         "A. La Tumba está vacía.",
-        "El Señor de los Brujos (figura del Hechicero del Terror) solo puede ser dañado por el Filo del Espíritu. Hechizos: Invocar Muertos Vivientes, Miedo (dos veces), Bola en Llamas, Dominación y Tempestad.",
+        "Señor de los Brujos (usa el Hechicero del Terror): solo el Filo del Espíritu le hace daño. Puede lanzar Invocar Muertos Vivientes, Miedo (dos veces), Bola en Llamas, Dominación y Tempestad.",
         "Si lo derrotan, deja el Anillo de Hechizos (Carta de Artefacto).",
-        "Al completarla, los Héroes supervivientes reciben el título de Campeón."
+        "Los Héroes que sigan vivos al final se ganan el título de Campeón."
       ],
       personajes: [ { nombre: "Señor de los Brujos", movimiento: "10", ataque: "5", defensa: "6", cuerpo: "4", mente: "6" } ] }
   ],

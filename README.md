@@ -17,7 +17,7 @@ Para probarla en tu ordenador, abre `index.html` con doble clic.
 Todo el contenido está en **`datos.js`**. No hace falta tocar nada más.
 
 - **Misiones** (`misiones`): resumen de las 14 Misiones para Zargon (objetivo, Monstruo Errante, notas y personajes especiales).
-- **Mapas** (`mapas.js`): esquema propio de cada Mapa (roca, puertas, muebles, trampas y monstruos con coordenadas). La web lo dibuja y cuenta qué piezas sacar de la caja. No es la imagen del libro, que tiene copyright.
+- **Piezas** (`piezas.js`): qué sacar de la caja en cada Misión (totales de monstruos, muebles y fichas). La web no incluye los Mapas: para colocar las piezas se usa el Libro de Misiones.
 - **Textos del turno** (`partida`): las listas del turno del Héroe y de Zargon.
 - **Guías paso a paso** (`guias`): cada guía tiene una lista de `pasos`. Añade un paso copiando una línea `{ titulo: "...", texto: "...", pagina: "..." },`.
 - **Héroes, monstruos, hechizos y glosario**: una línea por elemento. Las columnas que se muestran salen de los campos de cada línea.
@@ -36,4 +36,10 @@ Cuidado con las comillas y las comas: si la web se queda en blanco tras editar, 
 **Pendiente de completar en `datos.js` (aparece en amarillo):**
 - Nada imprescindible. El Hechicero del Terror no tiene estadísticas fijas: su ficha lista sus apariciones en las Misiones.
 
-El manual no se sube al repositorio porque tiene copyright de Hasbro.
+## Derechos de autor
+
+Es una ayuda no oficial para quien ya tiene el juego. HeroQuest es una marca de Hasbro y la web no está relacionada con Hasbro ni con Avalon Hill.
+
+- No se suben el manual, los libros ni imágenes o escaneos de cartas, mapas o ilustraciones.
+- Las reglas, misiones, cartas y hechizos están resumidos con palabras propias. No se copian los textos para leer en voz alta (Texto del Pergamino, "Un Vistazo al Mundo de HeroQuest") ni las descripciones de las cartas.
+- Se mantienen los datos de juego (nombres, números, objetivos) porque hacen falta para usar la web, siempre junto al juego original.
